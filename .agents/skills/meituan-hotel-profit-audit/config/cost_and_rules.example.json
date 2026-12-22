@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "store_name": "青禾城市公寓（示例演示店）",
+    "config_version": "1.1.0",
+    "last_updated": "2026-12-22",
+    "notes": "示例模板配置：请复制本文件为 cost_and_rules.json 并填入门店真实房量、月度四项房务开支及自定义隐私哈希盐值。不含房租、前台人力与物业折旧。"
+  },
+  "store_capacity": {
+    "total_rooms": 48,
+    "days_per_month": 30,
+    "baseline_occupancy_rate": 0.60,
+    "sensitivity_occupancy_rates": [0.40, 0.50, 0.60, 0.70, 0.80]
+  },
+  "monthly_operating_costs": {
+    "fixed_room_ops": {
+      "cleaning_salary": {
+        "amount": 3500.0,
+        "label": "保洁工资",
+        "include_in_full_ops_margin": true
+      }
+    },
+    "variable_and_semi_variable": {
+      "utilities": {
+        "amount": 6000.0,
+        "label": "水电费"
+      },
+      "linen": {
+        "amount": 1100.0,
+        "label": "布草洗涤/损耗"
+      },
+      "consumables": {
+        "amount": 120.0,
+        "label": "易耗品",
+        "audit_flag": "当前120元/月折合每房每月仅2.5元，待核实是否漏计矿泉水与一次性环保浴巾"
+      }
+    },
+    "per_night_extra_consumable_override": {
+      "enabled": false,
+      "amount_per_night": 0.0,
+      "notes": "若后续核实出每间夜矿泉水+一次性浴巾单独采购成本（如3.5元），将 enabled 改为 true 并填入单价即可自动生效"
+    }
+  },
+  "alert_thresholds": {
+    "high_discount_rate": 0.35,
+    "max_allowed_promo_stack": 2,
+    "low_room_margin_per_night": 25.0,
+    "repeat_guest_min_orders": 2,
+    "repeat_guest_min_nights": 3
+  },
+  "data_cleaning_rules": {
+    "room_type_strip_regex": "\\[.*?\\]",
+    "promo_category_rules": [
+      { "pattern": "会员.*折", "category": "会员等级折扣" },
+      { "pattern": "天天特价", "category": "天天特价" },
+      { "pattern": "神券", "category": "美团神券" },
+      { "pattern": "首住", "category": "首住折扣" },
+      { "pattern": "连住", "category": "连住优惠" },
+      { "pattern": "生意助手", "category": "平台付费推广工具" },
+      { "pattern": "满房加速器", "category": "平台付费推广工具" }
+    ],
+    "default_promo_category": "其他自促活动",
+    "privacy_hash_salt": "replace_with_your_local_random_salt_v1"
+  }
+}

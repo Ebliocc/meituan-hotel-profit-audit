@@ -1,0 +1,24 @@
+# 真实经营账单与本地分析产物（严禁上传公开仓库）
+data/
+output/
+
+# 含真实门店名称与本地隐私哈希盐值的私有配置（仓库仅保留 cost_and_rules.example.json 模板）
+.agents/skills/meituan-hotel-profit-audit/config/cost_and_rules.json
+
+# Excel 临时锁文件
+~$*.xlsx
+~$*.xls
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# 环境变量与系统垃圾文件
+.env
+.env.local
+.DS_Store
+Thumbs.db
+desktop.ini

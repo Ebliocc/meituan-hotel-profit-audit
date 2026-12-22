@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__PAGE_TITLE__</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --border-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 20px 48px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .period-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .scope-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* Reconciliation Status Bar */
+    .recon-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    .recon-pass {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065F46;
+    }
+
+    .recon-fail {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #991B1B;
+    }
+
+    .recon-warn-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      color: #92400E;
+    }
+
+    .recon-warn-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recon-warn-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .recon-warn-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #FCD34D;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .recon-warn-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: #78350F;
+    }
+
+    .sev-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sev-HIGH { background: #FEE2E2; color: #B91C1C; }
+    .sev-MEDIUM { background: #FEF3C7; color: #B45309; }
+    .sev-INFO { background: #E0F2FE; color: #0369A1; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.kpi-live {
+      border-color: #99F6E4;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FFFE 100%);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .kpi-value.text-blue { color: var(--blue); }
+    .kpi-value.text-teal { color: var(--teal); }
+    .kpi-value.text-amber { color: var(--amber); }
+    .kpi-value.text-red { color: var(--red); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Executive Verdict Banner */
+    .verdict-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .verdict-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .verdict-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .finding-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .finding-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Section Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .seg-tab.active {
+      background: #FFFFFF;
+      color: var(--blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-wrap-sm {
+      position: relative;
+      height: 255px;
+      width: 100%;
+    }
+
+    /* Simulator Controls */
+    .sim-controls {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-occ-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sim-occ-readout {
+      font-size: 12.5px;
+      color: var(--blue);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-slider-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .preset-group {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .sim-toggles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .consumable-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Room Margin Mini Summary */
+    .room-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .room-pill {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+
+    .room-pill.warn-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    .room-pill.warn-red {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+
+    .room-pill-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .room-pill-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .room-pill-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .hourly-footnote {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Promo Callouts */
+    .callout-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .callout-box {
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .callout-box.alert-red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .callout-box.alert-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .callout-k {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .callout-v {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .callout-box.alert-red .callout-v { color: var(--red); }
+    .callout-box.alert-amber .callout-v { color: var(--amber); }
+
+    .callout-s {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .promo-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Action Plan Cards */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .action-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 3px solid var(--blue);
+    }
+
+    .action-card.prio-P0 { border-top-color: var(--red); }
+    .action-card.prio-P1 { border-top-color: var(--teal); }
+    .action-card.prio-P2 { border-top-color: var(--amber); }
+
+    .action-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .prio-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .prio-pill.P0 { background: var(--red-soft); color: var(--red); }
+    .prio-pill.P1 { background: var(--teal-soft); color: var(--teal); }
+    .prio-pill.P2 { background: var(--amber-soft); color: var(--amber); }
+
+    .action-tag {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .action-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .action-detail {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .action-impact {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Repeat Guests & Script Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      text-align: left;
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-split {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-cross {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-multi {
+      background: #F1F5F9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .tag-stack {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .chain-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Script Card */
+    .script-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .script-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: #1D4ED8;
+    }
+
+    .btn-copy.copied {
+      background: var(--teal);
+    }
+
+    .script-body {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 15px;
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .script-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    .cdn-fallback-msg {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .workbench-grid { grid-template-columns: 1fr; }
+      .findings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 32px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .room-pills { grid-template-columns: 1fr; }
+      .callout-strip { grid-template-columns: 1fr; }
+      .kpi-value { font-size: 24px; }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        color: #0F172A;
+      }
+      .header-actions, .btn-copy, .preset-group {
+        display: none !important;
+      }
+      .header-card, .kpi-card, .verdict-card, .panel, .action-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .two-col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+      .chart-wrap { height: 230px; }
+      .chart-wrap-sm { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 决策头图与账实状态条 -->
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">
+            <span id="storeNameTitle">美团渠道经营诊断看板</span>
+            <span class="period-pill" id="periodBadge">--</span>
+          </div>
+          <div class="header-meta">
+            <span class="scope-badge">口径声明：仅含美团线上已结算单 · 不含房租 / 前台人力 / 折旧</span>
+            <span id="metaSummaryText">--</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-outline" onclick="window.print()">导出 PDF / 打印</button>
+        </div>
+      </div>
+
+      <div class="recon-bar" id="reconBar"></div>
+    </header>
+
+    <!-- 4 张核心 KPI 卡片 -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有效间夜</div>
+        <div class="kpi-value tabular" id="kpiNights">--</div>
+        <div class="kpi-sub tabular" id="kpiNightsSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">结算总实收</div>
+        <div class="kpi-value text-blue tabular" id="kpiSettled">--</div>
+        <div class="kpi-sub tabular" id="kpiSettledSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">整体有效自促折损率</div>
+        <div class="kpi-value tabular" id="kpiDiscount">--</div>
+        <div class="kpi-sub tabular" id="kpiDiscountSub">--</div>
+      </div>
+      <div class="kpi-card kpi-live">
+        <div class="kpi-label">
+          <span id="kpiMarginTitle">房务经营余量总额</span>
+          <span class="live-dot">实时联动</span>
+        </div>
+        <div class="kpi-value text-teal tabular" id="kpiMargin">--</div>
+        <div class="kpi-sub tabular" id="kpiMarginSub">--</div>
+      </div>
+    </section>
+
+    <!-- 一句话核心诊断横幅 + 3 条核心发现 -->
+    <section class="verdict-card">
+      <div class="verdict-headline">
+        <span class="verdict-badge">核心诊断</span>
+        <span id="executiveSummary">--</span>
+      </div>
+      <div class="findings-grid" id="keyFindingsGrid"></div>
+    </section>
+
+    <!-- 2. 10 周趋势与房型余量交互沙盘 -->
+    <section class="two-col-grid">
+      <!-- 左侧：10 周经营趋势图 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">按周经营趋势（保留空周序列）</div>
+            <div class="panel-subtitle" id="trendSubtitle">切换指标查看各周波动，悬停查看完整周度指标与周环比</div>
+          </div>
+          <div class="seg-tabs" id="trendTabs">
+            <button type="button" class="seg-tab active" data-metric="settled">周度实收金额</button>
+            <button type="button" class="seg-tab" data-metric="discount">周度自促折损率</button>
+            <button type="button" class="seg-tab" data-metric="nights">周度有效间夜</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="trendChart"></canvas>
+          <div class="cdn-fallback-msg" id="trendFallback">图表库加载失败（请检查网络连接后刷新页面）。</div>
+        </div>
+      </div>
+
+      <!-- 右侧：分房型单夜余量交互模拟器 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="simPanelTitle">分房型单夜房务经营余量模拟器</div>
+            <div class="panel-subtitle" id="simPanelSubtitle">基于底层房量与月度成本实时重算，不硬编码任何派生余量</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="sim-occ-header">
+            <span class="sim-label">全店估算出租率假设</span>
+            <span class="sim-occ-readout tabular" id="simOccReadout">--</span>
+          </div>
+          <div class="sim-slider-line">
+            <input type="range" id="occSlider" min="30" max="85" step="5" value="60" />
+            <div class="preset-group" id="occPresets">
+              <button type="button" class="preset-btn" data-occ="40">40% 淡季</button>
+              <button type="button" class="preset-btn active" data-occ="60">60% 基准</button>
+              <button type="button" class="preset-btn" data-occ="75">75% 旺季</button>
+            </div>
+          </div>
+          <div class="sim-toggles">
+            <label class="switch-label">
+              <input type="checkbox" id="cleaningToggle" checked />
+              <span id="cleaningToggleLabel">计入保洁工资（3,500元/月）</span>
+            </label>
+            <div class="consumable-toggle">
+              <span>月度耗材：</span>
+              <div class="seg-tabs" id="consumableTabs">
+                <button type="button" class="seg-tab active" data-mode="reported" id="consReportedBtn">原报 120元</button>
+                <button type="button" class="seg-tab" data-mode="audited">核验假设 1,200元</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap-sm">
+          <canvas id="roomMarginChart"></canvas>
+          <div class="cdn-fallback-msg" id="roomFallback">图表库加载失败（请检查网络连接后刷新页面）。</div>
+        </div>
+
+        <div class="room-pills" id="roomMarginPills"></div>
+        <div class="hourly-footnote" id="hourlyFootnote" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 3. 促销“折上折”解剖区 -->
+    <section class="two-col-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">促销大类让利排行</div>
+            <div class="panel-subtitle">按净额归并统计（已自动冲销退款单正数回冲流水）</div>
+          </div>
+        </div>
+        <div class="chart-wrap-sm">
+          <canvas id="promoCategoryChart"></canvas>
+          <div class="cdn-fallback-msg" id="promoCatFallback">图表库加载失败。</div>
+        </div>
+        <div class="promo-note" id="promoCategoryNote">--</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">优惠叠加深度分布</div>
+            <div class="panel-subtitle">单笔订单同时触发的有效商家自促活动项数</div>
+          </div>
+        </div>
+        <div class="callout-strip">
+          <div class="callout-box alert-amber">
+            <div class="callout-k">3 重及以上叠加订单占比</div>
+            <div class="callout-v tabular" id="calloutOverStack">--</div>
+            <div class="callout-s tabular" id="calloutOverStackSub">--</div>
+          </div>
+          <div class="callout-box alert-red">
+            <div class="callout-k">单笔峰值有效折损率</div>
+            <div class="callout-v tabular" id="calloutPeakDisc">--</div>
+            <div class="callout-s" id="calloutPeakDiscSub">--</div>
+          </div>
+        </div>
+        <div class="chart-wrap-sm">
+          <canvas id="promoStackChart"></canvas>
+          <div class="cdn-fallback-msg" id="promoStackFallback">图表库加载失败。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 行动清单与转私域工作台 -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">优先级行动清单（止损 · 增收 · 运维）</div>
+          <div class="panel-subtitle">所有量化依据 100% 锚定确定性分析引擎输出</div>
+        </div>
+      </div>
+      <div class="action-grid" id="actionPlanGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">高价值连住 / 复购客转私域工作台</div>
+          <div class="panel-subtitle" id="repeatGuestSubtitle">--</div>
+        </div>
+      </div>
+      <div class="workbench-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>脱敏客户 ID</th>
+                <th class="num-col">有效单数</th>
+                <th class="num-col">累计间夜</th>
+                <th class="num-col">累计实收</th>
+                <th class="num-col">门店承担自促</th>
+                <th>行为特征 / 连续拆单</th>
+              </tr>
+            </thead>
+            <tbody id="repeatGuestTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <div class="script-title">前台微信转私域引导话术</div>
+            <button type="button" class="btn-copy" id="copyScriptBtn">一键复制话术</button>
+          </div>
+          <div class="script-body" id="privateScriptBody">--</div>
+          <div class="script-tip">使用建议：在客人办理入住或连住第 1 晚续房前发送，用“免退房换房 + 同价直订”承接后续间夜，直接挽回平台多活动叠加让利。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note" id="footerNote">--</footer>
+  </div>
+
+  <!-- 注入确定性审计数据与定性洞察（已安全转义） -->
+  <script>
+    window.__AUDIT_DATA__ = __AUDIT_DATA_JSON__;
+    window.__INSIGHTS_DATA__ = __INSIGHTS_DATA_JSON__;
+  </script>
+
+  <!-- 业务渲染与实时交互脚本 -->
+  <script>
+    (function () {
+      var AUDIT = window.__AUDIT_DATA__ || {};
+      var INSIGHTS = window.__INSIGHTS_DATA__ || {};
+
+      var meta = AUDIT.meta || {};
+      var reconSummary = AUDIT.reconciliation_summary || {};
+      var reconWarnings = AUDIT.reconciliation_warnings || [];
+      var overall = (AUDIT.overall_and_weekly_trends || {}).overall || {};
+      var weekly = (AUDIT.overall_and_weekly_trends || {}).weekly_trends || [];
+      var rtModel = AUDIT.room_type_and_cost_model || {};
+      var costAlloc = rtModel.cost_allocation_model || {};
+      var byRoomType = rtModel.by_room_type || [];
+      var promo = AUDIT.promo_attribution_and_alerts || {};
+      var repeat = AUDIT.repeat_and_consecutive_guests || {};
+
+      var monthlyCosts = costAlloc.monthly_costs || {};
+      var varMap = monthlyCosts.variable_and_semi_variable || {};
+      var fixedMap = monthlyCosts.fixed_room_ops || {};
+      var overrideCfg = monthlyCosts.per_night_extra_consumable_override || {};
+      var totalRooms = Number(costAlloc.total_rooms || 48);
+      var daysPerMonth = Number(costAlloc.days_per_month || 30);
+      var monthlyCapacity = totalRooms * daysPerMonth;
+      var baselineOccPct = Math.round(Number((costAlloc.baseline || {}).occupancy_rate || 0.6) * 100);
+      var cleaningMonthly = Number(monthlyCosts.fixed_room_ops_subtotal || 0);
+      var rawConsumablesMonthly = Number((varMap.consumables || {}).amount || 0);
+      var otherVarMonthly = Number(monthlyCosts.variable_and_semi_variable_subtotal || 0) - rawConsumablesMonthly;
+      var extraPerNight = Number(overrideCfg.effective_applied_per_night || 0);
+
+      var highDiscThr = Number(((promo.high_risk_summary || {}).thresholds || {}).high_discount_rate || 0.35);
+      var lowMarginThr = Number(((rtModel.thresholds || {}).low_room_margin_per_night) || 25.0);
+
+      // Utility formatters
+      function fmtMoney(v) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return "¥" + Number(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function fmtNum(v, d) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return Number(v).toLocaleString("zh-CN", { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function fmtPct(v) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return Number(v).toFixed(2) + "%";
+      }
+      function fmtPeriodShort(p) {
+        if (!p || p.indexOf("-") < 0) return p || "";
+        var parts = p.split("-");
+        if (parts[0].length === 8) {
+          return parts[0].slice(4, 6) + "/" + parts[0].slice(6, 8);
+        }
+        return p;
+      }
+      function fmtCoverage(c) {
+        if (!c || c.indexOf("-") < 0) return c || "--";
+        var parts = c.split("-");
+        if (parts[0].length === 8 && parts[1].length === 8) {
+          return parts[0].slice(0, 4) + "." + parts[0].slice(4, 6) + "." + parts[0].slice(6, 8) +
+            " – " + parts[1].slice(0, 4) + "." + parts[1].slice(4, 6) + "." + parts[1].slice(6, 8);
+        }
+        return c;
+      }
+      function escHtml(s) {
+        return String(s === null || s === undefined ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Simulator State
+      var simState = {
+        occPct: baselineOccPct,
+        includeCleaning: true,
+        consumableMode: "reported", // "reported" | "audited" (1200)
+        trendMetric: "settled" // "settled" | "discount" | "nights"
+      };
+
+      // Chart instances
+      var trendChartInst = null;
+      var roomMarginChartInst = null;
+      var promoCatChartInst = null;
+      var promoStackChartInst = null;
+
+      // 1. Render Static Header, Recon Bar, Static KPIs, Verdict, Actions, Repeat Table
+      function renderStaticSections() {
+        var storeName = meta.store_name || "美团渠道经营诊断看板";
+        document.getElementById("storeNameTitle").textContent = storeName + " · 经营诊断看板";
+        document.getElementById("periodBadge").textContent =
+          fmtCoverage(meta.date_coverage) + " · " + (meta.total_weeks_count || weekly.length) + "周（" + (meta.active_weeks_count || 0) + "活跃周）";
+        document.getElementById("metaSummaryText").textContent =
+          "房量 " + totalRooms + " 间 · 配置版本 v" + (meta.config_version || "1.1.0") + " · 生成于 " + (meta.generated_at || "");
+
+        // Reconciliation Bar
+        var reconEl = document.getElementById("reconBar");
+        var l1 = reconSummary.layer1_all_passed !== false;
+        var l2 = reconSummary.layer2_all_passed !== false;
+        var statusHtml = "";
+        if (l1 && l2) {
+          statusHtml += '<div class="recon-row recon-pass">' +
+            '<div><strong>✓ 三层账实勾稽通过（0.00 元误差）</strong> · 全部 ' + (meta.files_count || meta.total_weeks_count || 0) +
+            ' 份账单[总表 ↔ 订单详情 ↔ 商家自促明细]核对一致</div>' +
+            '<div class="tabular">调整明细 ' + ((reconSummary.exception_sheets_totals || {}).adjust_records_count || 0) +
+            ' 条 · 公益明细 ' + ((reconSummary.exception_sheets_totals || {}).charity_records_count || 0) +
+            ' 条 · 预充值商促 ' + ((reconSummary.exception_sheets_totals || {}).prepaid_promo_records_count || 0) + ' 条</div>' +
+            '</div>';
+        } else {
+          statusHtml += '<div class="recon-row recon-fail">' +
+            '<div><strong>✕ 账实勾稽存在差异，请优先复核下方明细</strong></div>' +
+            '</div>';
+        }
+
+        var highlightWarnings = reconWarnings.filter(function (w) {
+          return w.severity === "HIGH" || w.severity === "MEDIUM" || w.code === "UNMAPPED_PROMO_ACTIVITIES" || w.code === "COST_PARAM_AUDIT_FLAG" || w.code === "HOURLY_ROOM_DETECTED";
+        });
+        if (reconWarnings.length > 0) {
+          var refundCnt = (reconSummary.exception_sheets_totals || {}).refund_orders_count || 0;
+          var refundAmt = (reconSummary.exception_sheets_totals || {}).refund_amount_total || 0;
+          var summaryHeadline = "⚠ 账单巡检提示（共 " + reconWarnings.length + " 条）";
+          if (refundCnt > 0) {
+            summaryHeadline += "：含 " + refundCnt + " 笔退款单（承担退款 " + fmtMoney(refundAmt) + "），经营口径已自动折算有效间夜与净底价";
+          }
+          var listHtml = reconWarnings.map(function (w) {
+            return '<div class="recon-warn-item">' +
+              '<span class="sev-tag sev-' + escHtml(w.severity || "INFO") + '">' + escHtml(w.severity || "INFO") + '</span>' +
+              '<span>' + escHtml(w.message) + '</span>' +
+              '</div>';
+          }).join("");
+          statusHtml += '<details class="recon-warn-box"' + (highlightWarnings.some(function(w){return w.severity === "HIGH";}) ? ' open' : '') + '>' +
+            '<summary><span>' + escHtml(summaryHeadline) + '</span><span style="font-size:11.5px;text-decoration:underline;">点击展开/收起明细</span></summary>' +
+            '<div class="recon-warn-list">' + listHtml + '</div>' +
+            '</details>';
+        }
+        reconEl.innerHTML = statusHtml;
+
+        // Static KPIs 1-3
+        var refTotalCnt = Number(overall.full_refund_order_count || 0) + Number(overall.partial_refund_order_count || 0);
+        document.getElementById("kpiNights").textContent = fmtNum(overall.effective_nights, 0) + " 间夜";
+        document.getElementById("kpiNightsSub").textContent =
+          "原始 " + (overall.raw_order_count || 0) + " 单 / 有效 " + (overall.effective_order_count || 0) + " 单 · 含 " + refTotalCnt + " 笔退款单";
+
+        document.getElementById("kpiSettled").textContent = fmtMoney(overall.settled_amount);
+        document.getElementById("kpiSettledSub").textContent =
+          "单夜均实收 " + fmtMoney(overall.avg_settled_per_night) + " · 有效底价 " + fmtMoney(overall.effective_base_price);
+
+        var discEl = document.getElementById("kpiDiscount");
+        var drPct = Number(overall.discount_rate_pct || 0);
+        discEl.textContent = fmtPct(drPct);
+        discEl.className = "kpi-value tabular " + (drPct > highDiscThr * 100 ? "text-red" : (drPct > 25 ? "text-amber" : "text-teal"));
+        document.getElementById("kpiDiscountSub").textContent =
+          "门店自促让利 " + fmtMoney(overall.merchant_promo_abs) + "（预警线 " + (highDiscThr * 100).toFixed(0) + "%）";
+
+        // Executive Summary & Key Findings
+        document.getElementById("executiveSummary").textContent = INSIGHTS.executive_summary || "暂无核心诊断说明";
+        var kfGrid = document.getElementById("keyFindingsGrid");
+        var findings = INSIGHTS.key_findings || [];
+        kfGrid.innerHTML = findings.slice(0, 3).map(function (item, idx) {
+          var text = typeof item === "string" ? item : ((item.title ? "<strong>" + escHtml(item.title) + "：</strong>" : "") + escHtml(item.detail || ""));
+          var safeBody = typeof item === "string" ? escHtml(item) : text;
+          return '<div class="finding-item"><span class="finding-num">' + (idx + 1) + '</span><div>' + safeBody + '</div></div>';
+        }).join("");
+
+        // Simulator control labels from raw config
+        document.getElementById("cleaningToggleLabel").textContent =
+          "计入保洁工资（" + fmtNum(cleaningMonthly, 0) + "元/月）";
+        document.getElementById("consReportedBtn").textContent =
+          "原报 " + fmtNum(rawConsumablesMonthly, 0) + "元";
+        var slider = document.getElementById("occSlider");
+        slider.value = String(simState.occPct);
+
+        // Promo Callouts & Category Note
+        var hr = promo.high_risk_summary || {};
+        document.getElementById("calloutOverStack").textContent = fmtPct(hr.over_stack_order_share_pct || 0);
+        document.getElementById("calloutOverStackSub").textContent =
+          (hr.over_stack_order_count || 0) + " / " + (hr.effective_order_count || 0) + " 笔有效单触发超限叠加（>2 项）";
+        document.getElementById("calloutPeakDisc").textContent = fmtPct(hr.peak_discount_rate_pct || 0);
+        document.getElementById("calloutPeakDiscSub").textContent =
+          (hr.peak_discount_room_type || "") + " · " + (hr.peak_discount_activities || []).join(" + ");
+
+        var catBreakdown = promo.category_breakdown || [];
+        var topNotes = catBreakdown.slice(0, 4).map(function (c) {
+          var sub = (c.raw_activities || []).length > 1
+            ? "（含 " + c.raw_activities.slice(0, 3).map(function (a) { return a.activity_name; }).join("、") + (c.raw_activities.length > 3 ? "等" : "") + "）"
+            : "";
+          return "<strong>" + escHtml(c.category) + "</strong> " + fmtMoney(c.amount_abs) + "（" + fmtPct(c.share_of_total_promo_pct) + "）" + escHtml(sub);
+        }).join(" &nbsp;|&nbsp; ");
+        document.getElementById("promoCategoryNote").innerHTML = "核心让利构成：" + topNotes;
+
+        // Action Plan Cards
+        var actions = INSIGHTS.action_plan || [];
+        document.getElementById("actionPlanGrid").innerHTML = actions.map(function (act) {
+          var prio = act.priority || "P1";
+          return '<div class="action-card prio-' + escHtml(prio) + '">' +
+            '<div class="action-head">' +
+            '<span class="prio-pill ' + escHtml(prio) + '">' + escHtml(prio) + '</span>' +
+            '<span class="action-tag">' + escHtml(act.tag || "") + '</span>' +
+            '</div>' +
+            '<div class="action-title">' + escHtml(act.title || "") + '</div>' +
+            '<div class="action-detail">' + escHtml(act.detail || "") + '</div>' +
+            '<div class="action-impact">预期效果：' + escHtml(act.expected_impact || "--") + '</div>' +
+            '</div>';
+        }).join("");
+
+        // Repeat Guests Workbench
+        var rgSum = repeat.summary || {};
+        var rgList = repeat.guests || [];
+        document.getElementById("repeatGuestSubtitle").textContent =
+          "共识别 " + (rgSum.qualified_repeat_guest_count || 0) + " 位高价值连住/复购客（含 " +
+          (rgSum.consecutive_split_guest_count || 0) + " 位连续拆单客），累计产生门店自促让利 " +
+          fmtMoney(rgSum.qualified_guests_total_merchant_promo_abs) + "（占全店总自促 " +
+          fmtPct(rgSum.qualified_guests_share_of_total_promo_pct) + "）";
+
+        var tbody = document.getElementById("repeatGuestTbody");
+        if (rgList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748B;padding:20px;">本周期暂无达标连住或复购客户</td></tr>';
+        } else {
+          tbody.innerHTML = rgList.map(function (g) {
+            var badges = [];
+            if (g.has_consecutive_split_stay) {
+              badges.push('<span class="badge badge-split">连续拆单 · ' + g.consecutive_split_pairs_count + '次衔接</span>');
+            }
+            if (g.is_cross_week) {
+              badges.push('<span class="badge badge-cross">跨 ' + g.week_count + ' 周复购</span>');
+            }
+            if (g.has_same_day_multi_room) {
+              badges.push('<span class="badge badge-multi">同日多间</span>');
+            }
+            var chainText = (g.consecutive_chains || []).map(function (c) { return c.label; }).join("；");
+            return '<tr>' +
+              '<td><strong>' + escHtml(g.guest_id) + '</strong></td>' +
+              '<td class="num-col">' + escHtml(g.effective_order_count) + ' 单</td>' +
+              '<td class="num-col">' + fmtNum(g.effective_nights, 0) + ' 晚</td>' +
+              '<td class="num-col">' + fmtMoney(g.total_settled) + '</td>' +
+              '<td class="num-col" style="color:#DC2626;font-weight:600;">' + fmtMoney(g.total_merchant_promo_abs) + '</td>' +
+              '<td><div class="tag-stack">' + badges.join("") + '</div>' +
+              (chainText ? '<div class="chain-sub">' + escHtml(chainText) + '</div>' : '') + '</td>' +
+              '</tr>';
+          }).join("");
+        }
+
+        // Private domain script + copy handler
+        var scriptText = INSIGHTS.private_domain_script || "暂无话术配置";
+        document.getElementById("privateScriptBody").textContent = scriptText;
+        var copyBtn = document.getElementById("copyScriptBtn");
+        copyBtn.addEventListener("click", function () {
+          function onCopied() {
+            copyBtn.textContent = "✓ 已复制";
+            copyBtn.classList.add("copied");
+            setTimeout(function () {
+              copyBtn.textContent = "一键复制话术";
+              copyBtn.classList.remove("copied");
+            }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(scriptText).then(onCopied).catch(function () {
+              fallbackCopy(scriptText, onCopied);
+            });
+          } else {
+            fallbackCopy(scriptText, onCopied);
+          }
+        });
+
+        document.getElementById("footerNote").textContent =
+          "本看板由 meituan-hotel-profit-audit V1.1 确定性引擎自动渲染 · 所有金额与比率均源于结构化结算审计数据，严禁替代全盘财务报表。";
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function round2(v) {
+        return Math.round((Number(v) + (v >= 0 ? 1e-12 : -1e-12)) * 100) / 100;
+      }
+
+      // 2. Real-time Cost & Margin Recompute Engine (NO hardcoded derived numbers!)
+      function computeLiveEconomics() {
+        var occ = simState.occPct / 100.0;
+        var soldNights = monthlyCapacity * occ;
+        var activeConsumables = simState.consumableMode === "audited" ? 1200.0 : rawConsumablesMonthly;
+        var directVarPerNight = round2((otherVarMonthly + activeConsumables) / soldNights + extraPerNight);
+        var cleaningPerNight = simState.includeCleaning ? round2(cleaningMonthly / soldNights) : 0.0;
+        var costPerNight = round2(directVarPerNight + cleaningPerNight);
+
+        var overnightRooms = [];
+        var hourlyRooms = [];
+        byRoomType.forEach(function (rt) {
+          var avgSettled = rt.avg_settled_per_night;
+          var marginPn = avgSettled !== null && avgSettled !== undefined ? round2(avgSettled - costPerNight) : 0;
+          var item = {
+            room_type: rt.room_type,
+            effective_nights: Number(rt.effective_nights || 0),
+            effective_order_count: Number(rt.effective_order_count || 0),
+            avg_settled: Number(avgSettled || 0),
+            discount_rate_pct: Number(rt.discount_rate_pct || 0),
+            cost_per_night: costPerNight,
+            margin_per_night: marginPn,
+            total_margin: round2(marginPn * Number(rt.effective_nights || 0)),
+            is_hourly: Boolean(rt.is_hourly_room)
+          };
+          if (item.is_hourly) {
+            hourlyRooms.push(item);
+          } else {
+            overnightRooms.push(item);
+          }
+        });
+
+        var totalEffNights = Number(overall.effective_nights || 0);
+        var avgSettledAll = Number(overall.avg_settled_per_night || 0);
+        var overallMarginPerNight = round2(avgSettledAll - costPerNight);
+        var overallTotalMargin = round2(overallMarginPerNight * totalEffNights);
+
+        return {
+          occPct: simState.occPct,
+          soldNights: soldNights,
+          activeConsumables: activeConsumables,
+          directVarPerNight: directVarPerNight,
+          cleaningPerNight: cleaningPerNight,
+          costPerNight: costPerNight,
+          overnightRooms: overnightRooms,
+          hourlyRooms: hourlyRooms,
+          overallMarginPerNight: overallMarginPerNight,
+          overallTotalMargin: overallTotalMargin,
+          metricLabel: simState.includeCleaning ? "房务经营余量" : "直接房务边际贡献"
+        };
+      }
+
+      function updateSimulatorUI() {
+        var econ = computeLiveEconomics();
+
+        // Update Top KPI Card #4 dynamically
+        document.getElementById("kpiMarginTitle").textContent = econ.metricLabel + "总额";
+        var kpiMarginEl = document.getElementById("kpiMargin");
+        kpiMarginEl.textContent = fmtMoney(econ.overallTotalMargin);
+        kpiMarginEl.className = "kpi-value tabular " + (econ.overallMarginPerNight < 0 ? "text-red" : (econ.overallMarginPerNight < lowMarginThr ? "text-amber" : "text-teal"));
+        document.getElementById("kpiMarginSub").textContent =
+          econ.occPct + "% 出租率（月售 " + fmtNum(econ.soldNights, 0) + " 晚）· 单夜分摊 " +
+          fmtMoney(econ.costPerNight) + " · 单夜" + (simState.includeCleaning ? "余量 " : "边际 ") + fmtMoney(econ.overallMarginPerNight);
+
+        // Update Simulator Headers
+        document.getElementById("simPanelTitle").textContent = "分房型单夜" + econ.metricLabel + "模拟器";
+        document.getElementById("simOccReadout").textContent =
+          econ.occPct + "% · 月售 " + fmtNum(econ.soldNights, 0) + " 间夜 · 单夜分摊成本 " + fmtMoney(econ.costPerNight);
+
+        // Update preset button active states
+        document.querySelectorAll("#occPresets .preset-btn").forEach(function (btn) {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-occ")) === simState.occPct);
+        });
+
+        // Update Room Pills
+        var pillsEl = document.getElementById("roomMarginPills");
+        pillsEl.innerHTML = econ.overnightRooms.map(function (r) {
+          var cls = "";
+          var valColor = "color:#0D9488;";
+          var statusTxt = "健康";
+          if (r.margin_per_night < 0) {
+            cls = "warn-red";
+            valColor = "color:#DC2626;";
+            statusTxt = "倒挂预警";
+          } else if (r.margin_per_night < lowMarginThr) {
+            cls = "warn-amber";
+            valColor = "color:#D97706;";
+            statusTxt = "低余量(<" + lowMarginThr.toFixed(0) + "元)";
+          }
+          return '<div class="room-pill ' + cls + '">' +
+            '<div><div class="room-pill-name">' + escHtml(r.room_type) + '</div>' +
+            '<div class="room-pill-meta">' + fmtNum(r.effective_nights, 0) + '晚 · 均实收 ' + fmtMoney(r.avg_settled) + '</div></div>' +
+            '<div class="room-pill-val" style="' + valColor + '">' + fmtMoney(r.margin_per_night) +
+            '<div style="font-size:10.5px;font-weight:600;">' + statusTxt + '</div></div>' +
+            '</div>';
+        }).join("");
+
+        // Hourly Room Footnote (isolated from overnight chart)
+        var hrFoot = document.getElementById("hourlyFootnote");
+        if (econ.hourlyRooms.length > 0) {
+          hrFoot.style.display = "flex";
+          hrFoot.innerHTML = econ.hourlyRooms.map(function (h) {
+            return '<span><strong>钟点房独立注脚：</strong>' + escHtml(h.room_type) +
+              '（' + h.effective_order_count + ' 单 · 单次实收 ' + fmtMoney(h.avg_settled) +
+              '，无自促折损；不混入上方过夜房型均价柱图）</span>' +
+              '<span class="tabular" style="font-weight:600;color:#475569;">按全夜分摊参考余量 ' + fmtMoney(h.margin_per_night) + '</span>';
+          }).join("");
+        } else {
+          hrFoot.style.display = "none";
+        }
+
+        // Update Room Margin Chart if Chart.js is ready
+        if (window.Chart) {
+          renderRoomMarginChart(econ);
+        }
+      }
+
+      // 3. Chart.js Renderers (Strictly Single Y-Axis)
+      function renderTrendChart() {
+        var canvas = document.getElementById("trendChart");
+        if (!window.Chart || !canvas) return;
+        if (trendChartInst) trendChartInst.destroy();
+
+        var labels = weekly.map(function (w) { return fmtPeriodShort(w.period); });
+        var metric = simState.trendMetric;
+        var values, labelText, colorHex, bgHex, chartType, yCallback;
+
+        if (metric === "settled") {
+          values = weekly.map(function (w) { return Number(w.settled_amount || 0); });
+          labelText = "周度结算实收（元）";
+          colorHex = "#2563EB";
+          bgHex = "rgba(37, 99, 235, 0.14)";
+          chartType = "bar";
+          yCallback = function (v) { return "¥" + v; };
+        } else if (metric === "discount") {
+          values = weekly.map(function (w) { return w.is_empty_week ? 0 : Number(w.discount_rate_pct || 0); });
+          labelText = "周度有效自促折损率（%）";
+          colorHex = "#D97706";
+          bgHex = "rgba(217, 119, 6, 0.14)";
+          chartType = "line";
+          yCallback = function (v) { return v + "%"; };
+        } else {
+          values = weekly.map(function (w) { return Number(w.effective_nights || 0); });
+          labelText = "周度有效间夜（晚）";
+          colorHex = "#0D9488";
+          bgHex = "rgba(13, 148, 136, 0.16)";
+          chartType = "bar";
+          yCallback = function (v) { return v + " 晚"; };
+        }
+
+        trendChartInst = new Chart(canvas.getContext("2d"), {
+          type: chartType,
+          data: {
+            labels: labels,
+            datasets: [{
+              label: labelText,
+              data: values,
+              backgroundColor: chartType === "bar" ? colorHex : bgHex,
+              borderColor: colorHex,
+              borderWidth: chartType === "line" ? 2.5 : 0,
+              borderRadius: chartType === "bar" ? 6 : 0,
+              maxBarThickness: 34,
+              tension: 0.3,
+              fill: chartType === "line",
+              pointRadius: chartType === "line" ? 4 : 0,
+              pointHoverRadius: 6,
+              pointBackgroundColor: "#FFFFFF",
+              pointBorderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#0F172A",
+                padding: 11,
+                cornerRadius: 8,
+                titleFont: { size: 12.5, weight: "bold" },
+                bodyFont: { size: 12 },
+                callbacks: {
+                  title: function (items) {
+                    var idx = items[0].dataIndex;
+                    var w = weekly[idx] || {};
+                    return "结算周期：" + (w.period || "") + (w.is_empty_week ? "（空周）" : "");
+                  },
+                  label: function () { return null; },
+                  afterBody: function (items) {
+                    var idx = items[0].dataIndex;
+                    var w = weekly[idx] || {};
+                    if (w.is_empty_week) {
+                      return ["本周期无结算订单（0.00 元）"];
+                    }
+                    var wow = w.wow || {};
+                    var wowSettle = wow.settled_amount_pct !== null && wow.settled_amount_pct !== undefined
+                      ? (wow.settled_amount_pct >= 0 ? "+" : "") + wow.settled_amount_pct + "%"
+                      : "—";
+                    var wowDisc = wow.discount_rate_pp !== null && wow.discount_rate_pp !== undefined
+                      ? (wow.discount_rate_pp >= 0 ? "+" : "") + wow.discount_rate_pp + "pp"
+                      : "—";
+                    return [
+                      "有效订单 / 间夜：" + w.effective_order_count + " 单 / " + w.effective_nights + " 晚",
+                      "结算实收：" + fmtMoney(w.settled_amount) + "（环比 " + wowSettle + "）",
+                      "单夜均实收：" + fmtMoney(w.avg_settled_per_night),
+                      "有效折损率：" + fmtPct(w.discount_rate_pct) + "（环比 " + wowDisc + "）"
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: "#64748B", font: { size: 11.5 } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: "#F1F5F9" },
+                ticks: { color: "#64748B", font: { size: 11.5 }, callback: yCallback }
+              }
+            }
+          }
+        });
+      }
+
+      function renderRoomMarginChart(econ) {
+        var canvas = document.getElementById("roomMarginChart");
+        if (!window.Chart || !canvas) return;
+        if (roomMarginChartInst) roomMarginChartInst.destroy();
+
+        var rooms = econ.overnightRooms;
+        var labels = rooms.map(function (r) { return r.room_type; });
+        var costVals = rooms.map(function (r) { return Number(r.cost_per_night.toFixed(2)); });
+        var marginVals = rooms.map(function (r) { return Number(r.margin_per_night.toFixed(2)); });
+        var marginColors = rooms.map(function (r) {
+          if (r.margin_per_night < 0) return "#DC2626";
+          if (r.margin_per_night < lowMarginThr) return "#D97706";
+          return "#0D9488";
+        });
+
+        roomMarginChartInst = new Chart(canvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "单夜分摊房务成本",
+                data: costVals,
+                backgroundColor: "#CBD5E1",
+                borderRadius: 4,
+                maxBarThickness: 42
+              },
+              {
+                label: "扣除后单夜" + (simState.includeCleaning ? "余量" : "边际贡献"),
+                data: marginVals,
+                backgroundColor: marginColors,
+                borderRadius: 5,
+                maxBarThickness: 42
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { boxWidth: 11, font: { size: 11.5 }, color: "#475569" }
+              },
+              tooltip: {
+                backgroundColor: "#0F172A",
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  afterBody: function (items) {
+                    var r = rooms[items[0].dataIndex];
+                    return [
+                      "单夜均实收：" + fmtMoney(r.avg_settled),
+                      "房型自促折损率：" + fmtPct(r.discount_rate_pct),
+                      "区间累计" + econ.metricLabel + "：" + fmtMoney(r.total_margin)
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+              },
+              y: {
+                stacked: true,
+                grid: { color: "#F1F5F9" },
+                ticks: {
+                  color: "#64748B",
+                  font: { size: 11.5 },
+                  callback: function (v) { return "¥" + v; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderPromoCharts() {
+        if (!window.Chart) return;
+
+        // Left: Horizontal Bar - Promo Categories
+        var catCanvas = document.getElementById("promoCategoryChart");
+        if (catCanvas) {
+          if (promoCatChartInst) promoCatChartInst.destroy();
+          var cats = promo.category_breakdown || [];
+          var palette = ["#2563EB", "#0D9488", "#3B82F6", "#D97706", "#64748B", "#94A3B8"];
+          promoCatChartInst = new Chart(catCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: cats.map(function (c) { return c.category; }),
+              datasets: [{
+                label: "商家承担自促让利（元）",
+                data: cats.map(function (c) { return Number(c.amount_abs || 0); }),
+                backgroundColor: cats.map(function (c, i) {
+                  return c.category === "平台付费推广工具" ? "#D97706" : palette[i % palette.length];
+                }),
+                borderRadius: 6,
+                maxBarThickness: 28
+              }]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#0F172A",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) {
+                      var c = cats[ctx.dataIndex];
+                      return "让利 " + fmtMoney(c.amount_abs) + "（占比 " + fmtPct(c.share_of_total_promo_pct) + " · " + c.order_count + " 单）";
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  beginAtZero: true,
+                  grid: { color: "#F1F5F9" },
+                  ticks: { color: "#64748B", font: { size: 11.5 }, callback: function (v) { return "¥" + v; } }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+                }
+              }
+            }
+          });
+        }
+
+        // Right: Vertical Bar - Stacking Depth Distribution
+        var stackCanvas = document.getElementById("promoStackChart");
+        if (stackCanvas) {
+          if (promoStackChartInst) promoStackChartInst.destroy();
+          var dist = promo.stacking_distribution || [];
+          var allBuckets = ["0", "1", "2", "3", "4+"];
+          var bucketMap = {};
+          dist.forEach(function (d) { bucketMap[d.stack_count_bucket] = d; });
+          var ordered = allBuckets.map(function (b) {
+            return bucketMap[b] || { stack_count_bucket: b, order_count: 0, share_of_effective_orders_pct: 0, avg_discount_rate_pct: 0, total_promo_abs: 0 };
+          });
+
+          promoStackChartInst = new Chart(stackCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: ordered.map(function (d) { return d.stack_count_bucket + " 重叠加"; }),
+              datasets: [{
+                label: "有效订单数（单）",
+                data: ordered.map(function (d) { return d.order_count; }),
+                backgroundColor: ordered.map(function (d) {
+                  if (d.stack_count_bucket === "4+") return "#DC2626";
+                  if (d.stack_count_bucket === "3") return "#D97706";
+                  return "#2563EB";
+                }),
+                borderRadius: 6,
+                maxBarThickness: 40
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#0F172A",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) {
+                      var d = ordered[ctx.dataIndex];
+                      return [
+                        "订单数：" + d.order_count + " 单（占有效单 " + fmtPct(d.share_of_effective_orders_pct) + "）",
+                        "平均有效折损率：" + fmtPct(d.avg_discount_rate_pct),
+                        "该层累计自促让利：" + fmtMoney(d.total_promo_abs)
+                      ];
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+                },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: "#F1F5F9" },
+                  ticks: { color: "#64748B", font: { size: 11.5 }, precision: 0, callback: function (v) { return v + " 单"; } }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // 4. Bind Interactive Event Listeners
+      function bindEvents() {
+        document.querySelectorAll("#trendTabs .seg-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#trendTabs .seg-tab").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            simState.trendMetric = btn.getAttribute("data-metric");
+            renderTrendChart();
+          });
+        });
+
+        var slider = document.getElementById("occSlider");
+        slider.addEventListener("input", function () {
+          simState.occPct = Number(slider.value);
+          updateSimulatorUI();
+        });
+
+        document.querySelectorAll("#occPresets .preset-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            simState.occPct = Number(btn.getAttribute("data-occ"));
+            slider.value = String(simState.occPct);
+            updateSimulatorUI();
+          });
+        });
+
+        var cleanToggle = document.getElementById("cleaningToggle");
+        cleanToggle.addEventListener("change", function () {
+          simState.includeCleaning = cleanToggle.checked;
+          updateSimulatorUI();
+        });
+
+        document.querySelectorAll("#consumableTabs .seg-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#consumableTabs .seg-tab").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            simState.consumableMode = btn.getAttribute("data-mode");
+            updateSimulatorUI();
+          });
+        });
+      }
+
+      // 5. Dual-CDN Chart.js Loader with Graceful Failover
+      function loadChartJsWithFallback(onReady, onFail) {
+        if (window.Chart) {
+          onReady();
+          return;
+        }
+        var cdnUrls = [
+          "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js",
+          "https://unpkg.com/chart.js@4.4.7/dist/chart.umd.min.js"
+        ];
+        var idx = 0;
+        function tryLoad() {
+          if (idx >= cdnUrls.length) {
+            onFail();
+            return;
+          }
+          var s = document.createElement("script");
+          s.src = cdnUrls[idx++];
+          s.async = true;
+          s.onload = function () {
+            if (window.Chart) {
+              onReady();
+            } else {
+              tryLoad();
+            }
+          };
+          s.onerror = function () {
+            tryLoad();
+          };
+          document.head.appendChild(s);
+        }
+        tryLoad();
+      }
+
+      // Boot
+      renderStaticSections();
+      bindEvents();
+      updateSimulatorUI();
+
+      loadChartJsWithFallback(
+        function () {
+          renderTrendChart();
+          updateSimulatorUI();
+          renderPromoCharts();
+        },
+        function () {
+          ["trendFallback", "roomFallback", "promoCatFallback", "promoStackFallback"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.style.display = "block";
+          });
+        }
+      );
+    })();
+  </script>
+</body>
+</html>

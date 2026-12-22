@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青禾城市公寓（示例演示店） · 经营诊断看板 (20261019-20261227)</title>
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --border-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 20px 48px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .period-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .scope-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* Reconciliation Status Bar */
+    .recon-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    .recon-pass {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065F46;
+    }
+
+    .recon-fail {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #991B1B;
+    }
+
+    .recon-warn-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      color: #92400E;
+    }
+
+    .recon-warn-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recon-warn-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .recon-warn-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #FCD34D;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .recon-warn-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: #78350F;
+    }
+
+    .sev-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .sev-HIGH { background: #FEE2E2; color: #B91C1C; }
+    .sev-MEDIUM { background: #FEF3C7; color: #B45309; }
+    .sev-INFO { background: #E0F2FE; color: #0369A1; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.kpi-live {
+      border-color: #99F6E4;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FFFE 100%);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .kpi-value.text-blue { color: var(--blue); }
+    .kpi-value.text-teal { color: var(--teal); }
+    .kpi-value.text-amber { color: var(--amber); }
+    .kpi-value.text-red { color: var(--red); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Executive Verdict Banner */
+    .verdict-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .verdict-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .verdict-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .finding-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .finding-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Section Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .seg-tab.active {
+      background: #FFFFFF;
+      color: var(--blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-wrap-sm {
+      position: relative;
+      height: 255px;
+      width: 100%;
+    }
+
+    /* Simulator Controls */
+    .sim-controls {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-occ-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sim-occ-readout {
+      font-size: 12.5px;
+      color: var(--blue);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-slider-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .preset-group {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .sim-toggles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .consumable-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Room Margin Mini Summary */
+    .room-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .room-pill {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+
+    .room-pill.warn-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    .room-pill.warn-red {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+
+    .room-pill-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .room-pill-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .room-pill-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .hourly-footnote {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Promo Callouts */
+    .callout-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .callout-box {
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .callout-box.alert-red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .callout-box.alert-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .callout-k {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .callout-v {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .callout-box.alert-red .callout-v { color: var(--red); }
+    .callout-box.alert-amber .callout-v { color: var(--amber); }
+
+    .callout-s {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .promo-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Action Plan Cards */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .action-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 3px solid var(--blue);
+    }
+
+    .action-card.prio-P0 { border-top-color: var(--red); }
+    .action-card.prio-P1 { border-top-color: var(--teal); }
+    .action-card.prio-P2 { border-top-color: var(--amber); }
+
+    .action-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .prio-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .prio-pill.P0 { background: var(--red-soft); color: var(--red); }
+    .prio-pill.P1 { background: var(--teal-soft); color: var(--teal); }
+    .prio-pill.P2 { background: var(--amber-soft); color: var(--amber); }
+
+    .action-tag {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .action-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .action-detail {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .action-impact {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Repeat Guests & Script Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      text-align: left;
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-split {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-cross {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-multi {
+      background: #F1F5F9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .tag-stack {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .chain-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Script Card */
+    .script-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .script-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: #1D4ED8;
+    }
+
+    .btn-copy.copied {
+      background: var(--teal);
+    }
+
+    .script-body {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 15px;
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .script-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    .cdn-fallback-msg {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .workbench-grid { grid-template-columns: 1fr; }
+      .findings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 32px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .room-pills { grid-template-columns: 1fr; }
+      .callout-strip { grid-template-columns: 1fr; }
+      .kpi-value { font-size: 24px; }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        color: #0F172A;
+      }
+      .header-actions, .btn-copy, .preset-group {
+        display: none !important;
+      }
+      .header-card, .kpi-card, .verdict-card, .panel, .action-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .two-col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+      .chart-wrap { height: 230px; }
+      .chart-wrap-sm { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 决策头图与账实状态条 -->
+    <header class="header-card">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">
+            <span id="storeNameTitle">美团渠道经营诊断看板</span>
+            <span class="period-pill" id="periodBadge">--</span>
+          </div>
+          <div class="header-meta">
+            <span class="scope-badge">口径声明：仅含美团线上已结算单 · 不含房租 / 前台人力 / 折旧</span>
+            <span id="metaSummaryText">--</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-outline" onclick="window.print()">导出 PDF / 打印</button>
+        </div>
+      </div>
+
+      <div class="recon-bar" id="reconBar"></div>
+    </header>
+
+    <!-- 4 张核心 KPI 卡片 -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">有效间夜</div>
+        <div class="kpi-value tabular" id="kpiNights">--</div>
+        <div class="kpi-sub tabular" id="kpiNightsSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">结算总实收</div>
+        <div class="kpi-value text-blue tabular" id="kpiSettled">--</div>
+        <div class="kpi-sub tabular" id="kpiSettledSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">整体有效自促折损率</div>
+        <div class="kpi-value tabular" id="kpiDiscount">--</div>
+        <div class="kpi-sub tabular" id="kpiDiscountSub">--</div>
+      </div>
+      <div class="kpi-card kpi-live">
+        <div class="kpi-label">
+          <span id="kpiMarginTitle">房务经营余量总额</span>
+          <span class="live-dot">实时联动</span>
+        </div>
+        <div class="kpi-value text-teal tabular" id="kpiMargin">--</div>
+        <div class="kpi-sub tabular" id="kpiMarginSub">--</div>
+      </div>
+    </section>
+
+    <!-- 一句话核心诊断横幅 + 3 条核心发现 -->
+    <section class="verdict-card">
+      <div class="verdict-headline">
+        <span class="verdict-badge">核心诊断</span>
+        <span id="executiveSummary">--</span>
+      </div>
+      <div class="findings-grid" id="keyFindingsGrid"></div>
+    </section>
+
+    <!-- 2. 10 周趋势与房型余量交互沙盘 -->
+    <section class="two-col-grid">
+      <!-- 左侧：10 周经营趋势图 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">按周经营趋势（保留空周序列）</div>
+            <div class="panel-subtitle" id="trendSubtitle">切换指标查看各周波动，悬停查看完整周度指标与周环比</div>
+          </div>
+          <div class="seg-tabs" id="trendTabs">
+            <button type="button" class="seg-tab active" data-metric="settled">周度实收金额</button>
+            <button type="button" class="seg-tab" data-metric="discount">周度自促折损率</button>
+            <button type="button" class="seg-tab" data-metric="nights">周度有效间夜</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="trendChart"></canvas>
+          <div class="cdn-fallback-msg" id="trendFallback">图表库加载失败（请检查网络连接后刷新页面）。</div>
+        </div>
+      </div>
+
+      <!-- 右侧：分房型单夜余量交互模拟器 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title" id="simPanelTitle">分房型单夜房务经营余量模拟器</div>
+            <div class="panel-subtitle" id="simPanelSubtitle">基于底层房量与月度成本实时重算，不硬编码任何派生余量</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="sim-occ-header">
+            <span class="sim-label">全店估算出租率假设</span>
+            <span class="sim-occ-readout tabular" id="simOccReadout">--</span>
+          </div>
+          <div class="sim-slider-line">
+            <input type="range" id="occSlider" min="30" max="85" step="5" value="60" />
+            <div class="preset-group" id="occPresets">
+              <button type="button" class="preset-btn" data-occ="40">40% 淡季</button>
+              <button type="button" class="preset-btn active" data-occ="60">60% 基准</button>
+              <button type="button" class="preset-btn" data-occ="75">75% 旺季</button>
+            </div>
+          </div>
+          <div class="sim-toggles">
+            <label class="switch-label">
+              <input type="checkbox" id="cleaningToggle" checked />
+              <span id="cleaningToggleLabel">计入保洁工资（3,500元/月）</span>
+            </label>
+            <div class="consumable-toggle">
+              <span>月度耗材：</span>
+              <div class="seg-tabs" id="consumableTabs">
+                <button type="button" class="seg-tab active" data-mode="reported" id="consReportedBtn">原报 120元</button>
+                <button type="button" class="seg-tab" data-mode="audited">核验假设 1,200元</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap-sm">
+          <canvas id="roomMarginChart"></canvas>
+          <div class="cdn-fallback-msg" id="roomFallback">图表库加载失败（请检查网络连接后刷新页面）。</div>
+        </div>
+
+        <div class="room-pills" id="roomMarginPills"></div>
+        <div class="hourly-footnote" id="hourlyFootnote" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 3. 促销“折上折”解剖区 -->
+    <section class="two-col-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">促销大类让利排行</div>
+            <div class="panel-subtitle">按净额归并统计（已自动冲销退款单正数回冲流水）</div>
+          </div>
+        </div>
+        <div class="chart-wrap-sm">
+          <canvas id="promoCategoryChart"></canvas>
+          <div class="cdn-fallback-msg" id="promoCatFallback">图表库加载失败。</div>
+        </div>
+        <div class="promo-note" id="promoCategoryNote">--</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">优惠叠加深度分布</div>
+            <div class="panel-subtitle">单笔订单同时触发的有效商家自促活动项数</div>
+          </div>
+        </div>
+        <div class="callout-strip">
+          <div class="callout-box alert-amber">
+            <div class="callout-k">3 重及以上叠加订单占比</div>
+            <div class="callout-v tabular" id="calloutOverStack">--</div>
+            <div class="callout-s tabular" id="calloutOverStackSub">--</div>
+          </div>
+          <div class="callout-box alert-red">
+            <div class="callout-k">单笔峰值有效折损率</div>
+            <div class="callout-v tabular" id="calloutPeakDisc">--</div>
+            <div class="callout-s" id="calloutPeakDiscSub">--</div>
+          </div>
+        </div>
+        <div class="chart-wrap-sm">
+          <canvas id="promoStackChart"></canvas>
+          <div class="cdn-fallback-msg" id="promoStackFallback">图表库加载失败。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 行动清单与转私域工作台 -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">优先级行动清单（止损 · 增收 · 运维）</div>
+          <div class="panel-subtitle">所有量化依据 100% 锚定确定性分析引擎输出</div>
+        </div>
+      </div>
+      <div class="action-grid" id="actionPlanGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">高价值连住 / 复购客转私域工作台</div>
+          <div class="panel-subtitle" id="repeatGuestSubtitle">--</div>
+        </div>
+      </div>
+      <div class="workbench-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>脱敏客户 ID</th>
+                <th class="num-col">有效单数</th>
+                <th class="num-col">累计间夜</th>
+                <th class="num-col">累计实收</th>
+                <th class="num-col">门店承担自促</th>
+                <th>行为特征 / 连续拆单</th>
+              </tr>
+            </thead>
+            <tbody id="repeatGuestTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <div class="script-title">前台微信转私域引导话术</div>
+            <button type="button" class="btn-copy" id="copyScriptBtn">一键复制话术</button>
+          </div>
+          <div class="script-body" id="privateScriptBody">--</div>
+          <div class="script-tip">使用建议：在客人办理入住或连住第 1 晚续房前发送，用“免退房换房 + 同价直订”承接后续间夜，直接挽回平台多活动叠加让利。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note" id="footerNote">--</footer>
+  </div>
+
+  <!-- 注入确定性审计数据与定性洞察（已安全转义） -->
+  <script>
+    window.__AUDIT_DATA__ = {"meta":{"store_name":"青禾城市公寓（示例演示店）","config_version":"1.1.0","generated_at":"2026-12-22 18:00:00","input_path":"examples/sample_bills","date_coverage":"20261019-20261227","files_count":10,"total_weeks_count":10,"active_weeks_count":8,"empty_weeks_count":2,"duplicate_order_ids_removed":[],"files_processed":[{"file":"青禾城市公寓_DEMO001_结算周期_20261019-20261025_账单ID_9910000000000000001.xlsx","period":"20261019-20261025","bill_id":"9910000000000000001"},{"file":"青禾城市公寓_DEMO001_结算周期_20261026-20261101_账单ID_9910000000000000002.xlsx","period":"20261026-20261101","bill_id":"9910000000000000002"},{"file":"青禾城市公寓_DEMO001_结算周期_20261102-20261108_账单ID_9910000000000000003.xlsx","period":"20261102-20261108","bill_id":"9910000000000000003"},{"file":"青禾城市公寓_DEMO001_结算周期_20261109-20261115_账单ID_9910000000000000004.xlsx","period":"20261109-20261115","bill_id":"9910000000000000004"},{"file":"青禾城市公寓_DEMO001_结算周期_20261116-20261122_账单ID_9910000000000000005.xlsx","period":"20261116-20261122","bill_id":"9910000000000000005"},{"file":"青禾城市公寓_DEMO001_结算周期_20261123-20261129_账单ID_9910000000000000006.xlsx","period":"20261123-20261129","bill_id":"9910000000000000006"},{"file":"青禾城市公寓_DEMO001_结算周期_20261130-20261206_账单ID_9910000000000000007.xlsx","period":"20261130-20261206","bill_id":"9910000000000000007"},{"file":"青禾城市公寓_DEMO001_结算周期_20261207-20261213_账单ID_9910000000000000008.xlsx","period":"20261207-20261213","bill_id":"9910000000000000008"},{"file":"青禾城市公寓_DEMO001_结算周期_20261214-20261220_账单ID_9910000000000000009.xlsx","period":"20261214-20261220","bill_id":"9910000000000000009"},{"file":"青禾城市公寓_DEMO001_结算周期_20261221-20261227_账单ID_9910000000000000010.xlsx","period":"20261221-20261227","bill_id":"9910000000000000010"}]},"reconciliation_warnings":[{"severity":"INFO","layer":"LAYER3_DATA_QUALITY","file":"青禾城市公寓_DEMO001_结算周期_20261019-20261025_账单ID_9910000000000000001.xlsx","period":"20261019-20261025","code":"EMPTY_SETTLEMENT_WEEK","message":"[20261019-20261025] 本周期无结算订单（总表金额均为 0.00 元）","amount_impact":0.0},{"severity":"INFO","layer":"LAYER3_DATA_QUALITY","file":"青禾城市公寓_DEMO001_结算周期_20261026-20261101_账单ID_9910000000000000002.xlsx","period":"20261026-20261101","code":"EMPTY_SETTLEMENT_WEEK","message":"[20261026-20261101] 本周期无结算订单（总表金额均为 0.00 元）","amount_impact":0.0},{"severity":"MEDIUM","layer":"LAYER3_REFUND_PATROL","file":"青禾城市公寓_DEMO001_结算周期_20261109-20261115_账单ID_9910000000000000004.xlsx","period":"20261109-20261115","code":"REFUND_ORDERS_DETECTED","message":"[20261109-20261115] 存在退款订单共 2 笔（全额退款 2 笔，部分退款/提前离店 0 笔），承担退款合计 -242.63 元；经营指标已自动剔除全额退款间夜并按净底价折算部分退款有效间夜","amount_impact":-242.63},{"severity":"MEDIUM","layer":"LAYER3_REFUND_PATROL","file":"青禾城市公寓_DEMO001_结算周期_20261123-20261129_账单ID_9910000000000000006.xlsx","period":"20261123-20261129","code":"REFUND_ORDERS_DETECTED","message":"[20261123-20261129] 存在退款订单共 1 笔（全额退款 1 笔，部分退款/提前离店 0 笔），承担退款合计 -58.47 元；经营指标已自动剔除全额退款间夜并按净底价折算部分退款有效间夜","amount_impact":-58.47},{"severity":"MEDIUM","layer":"LAYER3_REFUND_PATROL","file":"青禾城市公寓_DEMO001_结算周期_20261130-20261206_账单ID_9910000000000000007.xlsx","period":"20261130-20261206","code":"REFUND_ORDERS_DETECTED","message":"[20261130-20261206] 存在退款订单共 2 笔（全额退款 0 笔，部分退款/提前离店 2 笔），承担退款合计 -185.75 元；经营指标已自动剔除全额退款间夜并按净底价折算部分退款有效间夜","amount_impact":-185.75},{"severity":"MEDIUM","layer":"LAYER3_REFUND_PATROL","file":"青禾城市公寓_DEMO001_结算周期_20261214-20261220_账单ID_9910000000000000009.xlsx","period":"20261214-20261220","code":"REFUND_ORDERS_DETECTED","message":"[20261214-20261220] 存在退款订单共 1 笔（全额退款 1 笔，部分退款/提前离店 0 笔），承担退款合计 -106.99 元；经营指标已自动剔除全额退款间夜并按净底价折算部分退款有效间夜","amount_impact":-106.99},{"severity":"INFO","layer":"DATA_CLEANING","file":"ALL","period":"ALL","code":"FULL_WIDTH_BRACKET_ROOM_TYPE","message":"检测到 1 笔订单房型使用全角方括号【...】（订单号：9900000000000000001），脚本已兼容剥离并归并至标准房型","amount_impact":0.0},{"severity":"INFO","layer":"DATA_QUALITY","file":"ALL","period":"ALL","code":"HOURLY_ROOM_DETECTED","message":"检测到 1 笔钟点房订单（结算金额合计 48.73 元，美团账单计为 1 间夜但同日入住离店），已在分房型表中标注 is_hourly_room=true 并单独列示","amount_impact":48.73},{"severity":"INFO","layer":"COST_CONFIG_AUDIT","file":"CONFIG","period":"ALL","code":"COST_PARAM_AUDIT_FLAG","message":"成本参数待核实[易耗品=120.00元/月]：当前120元/月折合每房每月仅2.5元，待核实是否漏计矿泉水与一次性环保浴巾","amount_impact":120.0}],"reconciliation_summary":{"status":"PASSED_WITH_WARNINGS","tolerance_yuan":0.02,"layer1_all_passed":true,"layer2_all_passed":true,"warning_counts_by_severity":{"INFO":5,"MEDIUM":4},"exception_sheets_totals":{"adjust_records_count":0,"adjust_amount_total":0.0,"charity_records_count":0,"charity_amount_total":0.0,"prepaid_promo_records_count":0,"prepaid_promo_amount_total":0.0,"refund_orders_count":6,"refund_amount_total":-593.84},"per_file_checks":[{"file":"青禾城市公寓_DEMO001_结算周期_20261019-20261025_账单ID_9910000000000000001.xlsx","period":"20261019-20261025","bill_id":"9910000000000000001","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":0,"promo_row_count":0,"summary_totals":{"base_price":0.0,"promo_amount":0.0,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":0.0},"detail_totals":{"base_price":0.0,"promo_amount":0.0,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":0.0},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}},{"file":"青禾城市公寓_DEMO001_结算周期_20261026-20261101_账单ID_9910000000000000002.xlsx","period":"20261026-20261101","bill_id":"9910000000000000002","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":0,"promo_row_count":0,"summary_totals":{"base_price":0.0,"promo_amount":0.0,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":0.0},"detail_totals":{"base_price":0.0,"promo_amount":0.0,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":0.0},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}},{"file":"青禾城市公寓_DEMO001_结算周期_20261102-20261108_账单ID_9910000000000000003.xlsx","period":"20261102-20261108","bill_id":"9910000000000000003","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":8,"promo_row_count":24,"summary_totals":{"base_price":1217.15,"promo_amount":-486.56,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":730.59},"detail_totals":{"base_price":1217.15,"promo_amount":-486.56,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":730.59},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}},{"file":"青禾城市公寓_DEMO001_结算周期_20261109-20261115_账单ID_9910000000000000004.xlsx","period":"20261109-20261115","bill_id":"9910000000000000004","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":15,"promo_row_count":51,"summary_totals":{"base_price":1690.28,"promo_amount":-594.65,"refund_amount":-242.63,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":853.0},"detail_totals":{"base_price":1690.28,"promo_amount":-594.65,"refund_amount":-242.63,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":853.0},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":2,"refund_amount":-242.63}},{"file":"青禾城市公寓_DEMO001_结算周期_20261116-20261122_账单ID_9910000000000000005.xlsx","period":"20261116-20261122","bill_id":"9910000000000000005","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":13,"promo_row_count":37,"summary_totals":{"base_price":1388.57,"promo_amount":-552.86,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":835.71},"detail_totals":{"base_price":1388.57,"promo_amount":-552.86,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":835.71},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}},{"file":"青禾城市公寓_DEMO001_结算周期_20261123-20261129_账单ID_9910000000000000006.xlsx","period":"20261123-20261129","bill_id":"9910000000000000006","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":15,"promo_row_count":42,"summary_totals":{"base_price":1477.95,"promo_amount":-547.96,"refund_amount":-58.47,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":871.52},"detail_totals":{"base_price":1477.95,"promo_amount":-547.96,"refund_amount":-58.47,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":871.52},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":1,"refund_amount":-58.47}},{"file":"青禾城市公寓_DEMO001_结算周期_20261130-20261206_账单ID_9910000000000000007.xlsx","period":"20261130-20261206","bill_id":"9910000000000000007","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":21,"promo_row_count":68,"summary_totals":{"base_price":2597.08,"promo_amount":-986.81,"refund_amount":-185.75,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":1424.52},"detail_totals":{"base_price":2597.08,"promo_amount":-986.81,"refund_amount":-185.75,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":1424.52},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":2,"refund_amount":-185.75}},{"file":"青禾城市公寓_DEMO001_结算周期_20261207-20261213_账单ID_9910000000000000008.xlsx","period":"20261207-20261213","bill_id":"9910000000000000008","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":9,"promo_row_count":23,"summary_totals":{"base_price":1457.18,"promo_amount":-554.67,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":902.51},"detail_totals":{"base_price":1457.18,"promo_amount":-554.67,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":902.51},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}},{"file":"青禾城市公寓_DEMO001_结算周期_20261214-20261220_账单ID_9910000000000000009.xlsx","period":"20261214-20261220","bill_id":"9910000000000000009","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":8,"promo_row_count":20,"summary_totals":{"base_price":864.11,"promo_amount":-269.67,"refund_amount":-106.99,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":487.45},"detail_totals":{"base_price":864.11,"promo_amount":-269.67,"refund_amount":-106.99,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":487.45},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":1,"refund_amount":-106.99}},{"file":"青禾城市公寓_DEMO001_结算周期_20261221-20261227_账单ID_9910000000000000010.xlsx","period":"20261221-20261227","bill_id":"9910000000000000010","header_rows_detected_0based":{"总表":5,"订单详情":0,"商家自促明细":0},"layer1_summary_vs_detail_passed":true,"layer2_detail_vs_promo_passed":true,"order_count":1,"promo_row_count":1,"summary_totals":{"base_price":53.49,"promo_amount":-8.02,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":45.47},"detail_totals":{"base_price":53.49,"promo_amount":-8.02,"refund_amount":0.0,"adjust_amount":0.0,"charity_amount":0.0,"settled_amount":45.47},"exception_sheets":{"adjust_count":0,"adjust_amount":0.0,"charity_count":0,"charity_amount":0.0,"prepaid_promo_count":0,"prepaid_promo_amount":0.0,"refund_order_count":0,"refund_amount":0.0}}]},"overall_and_weekly_trends":{"overall":{"raw_order_count":90,"effective_order_count":86,"full_refund_order_count":4,"partial_refund_order_count":2,"hourly_room_order_count":1,"raw_nights":110.0,"effective_nights":103.0,"overnight_effective_nights":102.0,"gross_base_price":10745.81,"refund_amount":-593.84,"effective_base_price":10151.97,"merchant_promo_amount":-4001.2,"merchant_promo_abs":4001.2,"settled_amount":6150.77,"discount_rate":0.3941,"discount_rate_pct":39.41,"avg_base_per_night":98.56,"avg_settled_per_night":59.72,"baseline_direct_room_margin_per_night":50.9,"baseline_room_ops_surplus_per_night":46.73,"baseline_total_direct_room_margin":5242.7,"baseline_total_room_ops_surplus":4813.19},"weekly_trends":[{"period":"20261019-20261025","bill_id":"9910000000000000001","is_empty_week":true,"raw_order_count":0,"effective_order_count":0,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":0.0,"effective_nights":0.0,"overnight_effective_nights":0.0,"gross_base_price":0.0,"refund_amount":0.0,"effective_base_price":0.0,"merchant_promo_amount":0.0,"merchant_promo_abs":0.0,"settled_amount":0.0,"discount_rate":0.0,"discount_rate_pct":0.0,"avg_base_per_night":null,"avg_settled_per_night":null,"wow":{"effective_order_count_pct":null,"effective_nights_pct":null,"effective_base_price_pct":null,"settled_amount_pct":null,"discount_rate_pp":null,"avg_settled_per_night_pct":null}},{"period":"20261026-20261101","bill_id":"9910000000000000002","is_empty_week":true,"raw_order_count":0,"effective_order_count":0,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":0.0,"effective_nights":0.0,"overnight_effective_nights":0.0,"gross_base_price":0.0,"refund_amount":0.0,"effective_base_price":0.0,"merchant_promo_amount":0.0,"merchant_promo_abs":0.0,"settled_amount":0.0,"discount_rate":0.0,"discount_rate_pct":0.0,"avg_base_per_night":null,"avg_settled_per_night":null,"wow":{"effective_order_count_pct":null,"effective_nights_pct":null,"effective_base_price_pct":null,"settled_amount_pct":null,"discount_rate_pp":null,"avg_settled_per_night_pct":null}},{"period":"20261102-20261108","bill_id":"9910000000000000003","is_empty_week":false,"raw_order_count":8,"effective_order_count":8,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":11.0,"effective_nights":11.0,"overnight_effective_nights":11.0,"gross_base_price":1217.15,"refund_amount":0.0,"effective_base_price":1217.15,"merchant_promo_amount":-486.56,"merchant_promo_abs":486.56,"settled_amount":730.59,"discount_rate":0.3998,"discount_rate_pct":39.98,"avg_base_per_night":110.65,"avg_settled_per_night":66.42,"wow":{"effective_order_count_pct":null,"effective_nights_pct":null,"effective_base_price_pct":null,"settled_amount_pct":null,"discount_rate_pp":null,"avg_settled_per_night_pct":null}},{"period":"20261109-20261115","bill_id":"9910000000000000004","is_empty_week":false,"raw_order_count":15,"effective_order_count":13,"full_refund_order_count":2,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":15.0,"effective_nights":13.0,"overnight_effective_nights":13.0,"gross_base_price":1690.28,"refund_amount":-242.63,"effective_base_price":1447.65,"merchant_promo_amount":-594.65,"merchant_promo_abs":594.65,"settled_amount":853.0,"discount_rate":0.4108,"discount_rate_pct":41.08,"avg_base_per_night":111.36,"avg_settled_per_night":65.62,"wow":{"effective_order_count_pct":62.5,"effective_nights_pct":18.18,"effective_base_price_pct":18.94,"settled_amount_pct":16.75,"discount_rate_pp":1.1,"avg_settled_per_night_pct":-1.2}},{"period":"20261116-20261122","bill_id":"9910000000000000005","is_empty_week":false,"raw_order_count":13,"effective_order_count":13,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":13.0,"effective_nights":13.0,"overnight_effective_nights":13.0,"gross_base_price":1388.57,"refund_amount":0.0,"effective_base_price":1388.57,"merchant_promo_amount":-552.86,"merchant_promo_abs":552.86,"settled_amount":835.71,"discount_rate":0.3982,"discount_rate_pct":39.82,"avg_base_per_night":106.81,"avg_settled_per_night":64.29,"wow":{"effective_order_count_pct":0.0,"effective_nights_pct":0.0,"effective_base_price_pct":-4.08,"settled_amount_pct":-2.03,"discount_rate_pp":-1.26,"avg_settled_per_night_pct":-2.03}},{"period":"20261123-20261129","bill_id":"9910000000000000006","is_empty_week":false,"raw_order_count":15,"effective_order_count":14,"full_refund_order_count":1,"partial_refund_order_count":0,"hourly_room_order_count":1,"raw_nights":16.0,"effective_nights":15.0,"overnight_effective_nights":14.0,"gross_base_price":1477.95,"refund_amount":-58.47,"effective_base_price":1419.48,"merchant_promo_amount":-547.96,"merchant_promo_abs":547.96,"settled_amount":871.52,"discount_rate":0.386,"discount_rate_pct":38.6,"avg_base_per_night":94.63,"avg_settled_per_night":58.1,"wow":{"effective_order_count_pct":7.69,"effective_nights_pct":15.38,"effective_base_price_pct":2.23,"settled_amount_pct":4.28,"discount_rate_pp":-1.22,"avg_settled_per_night_pct":-9.63}},{"period":"20261130-20261206","bill_id":"9910000000000000007","is_empty_week":false,"raw_order_count":21,"effective_order_count":21,"full_refund_order_count":0,"partial_refund_order_count":2,"hourly_room_order_count":0,"raw_nights":29.0,"effective_nights":27.0,"overnight_effective_nights":27.0,"gross_base_price":2597.08,"refund_amount":-185.75,"effective_base_price":2411.33,"merchant_promo_amount":-986.81,"merchant_promo_abs":986.81,"settled_amount":1424.52,"discount_rate":0.4092,"discount_rate_pct":40.92,"avg_base_per_night":89.31,"avg_settled_per_night":52.76,"wow":{"effective_order_count_pct":50.0,"effective_nights_pct":80.0,"effective_base_price_pct":69.87,"settled_amount_pct":63.45,"discount_rate_pp":2.32,"avg_settled_per_night_pct":-9.19}},{"period":"20261207-20261213","bill_id":"9910000000000000008","is_empty_week":false,"raw_order_count":9,"effective_order_count":9,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":15.0,"effective_nights":15.0,"overnight_effective_nights":15.0,"gross_base_price":1457.18,"refund_amount":0.0,"effective_base_price":1457.18,"merchant_promo_amount":-554.67,"merchant_promo_abs":554.67,"settled_amount":902.51,"discount_rate":0.3806,"discount_rate_pct":38.06,"avg_base_per_night":97.15,"avg_settled_per_night":60.17,"wow":{"effective_order_count_pct":-57.14,"effective_nights_pct":-44.44,"effective_base_price_pct":-39.57,"settled_amount_pct":-36.64,"discount_rate_pp":-2.86,"avg_settled_per_night_pct":14.04}},{"period":"20261214-20261220","bill_id":"9910000000000000009","is_empty_week":false,"raw_order_count":8,"effective_order_count":7,"full_refund_order_count":1,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":10.0,"effective_nights":8.0,"overnight_effective_nights":8.0,"gross_base_price":864.11,"refund_amount":-106.99,"effective_base_price":757.12,"merchant_promo_amount":-269.67,"merchant_promo_abs":269.67,"settled_amount":487.45,"discount_rate":0.3562,"discount_rate_pct":35.62,"avg_base_per_night":94.64,"avg_settled_per_night":60.93,"wow":{"effective_order_count_pct":-22.22,"effective_nights_pct":-46.67,"effective_base_price_pct":-48.04,"settled_amount_pct":-45.99,"discount_rate_pp":-2.44,"avg_settled_per_night_pct":1.26}},{"period":"20261221-20261227","bill_id":"9910000000000000010","is_empty_week":false,"raw_order_count":1,"effective_order_count":1,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":1.0,"effective_nights":1.0,"overnight_effective_nights":1.0,"gross_base_price":53.49,"refund_amount":0.0,"effective_base_price":53.49,"merchant_promo_amount":-8.02,"merchant_promo_abs":8.02,"settled_amount":45.47,"discount_rate":0.1499,"discount_rate_pct":14.99,"avg_base_per_night":53.49,"avg_settled_per_night":45.47,"wow":{"effective_order_count_pct":-85.71,"effective_nights_pct":-87.5,"effective_base_price_pct":-92.94,"settled_amount_pct":-90.67,"discount_rate_pp":-20.63,"avg_settled_per_night_pct":-25.37}}]},"room_type_and_cost_model":{"thresholds":{"low_room_margin_per_night":25.0},"cost_allocation_model":{"total_rooms":48,"days_per_month":30,"monthly_room_capacity":1440,"monthly_costs":{"variable_and_semi_variable":{"utilities":{"label":"水电费","amount":6300.0},"linen":{"label":"布草洗涤/损耗","amount":1200.0},"consumables":{"label":"易耗品","amount":120.0}},"variable_and_semi_variable_subtotal":7620.0,"fixed_room_ops":{"cleaning_salary":{"label":"保洁工资","amount":3600.0,"include_in_full_ops_margin":true}},"fixed_room_ops_subtotal":3600.0,"total_four_items_monthly":11220.0,"per_night_extra_consumable_override":{"enabled":false,"amount_per_night":0.0,"effective_applied_per_night":0.0,"notes":"若后续核实出每间夜矿泉水+一次性浴巾单独采购成本（如3.5元），将 enabled 改为 true 并填入单价即可自动生效"},"excluded_costs_note":"当前成本池仅含水电、布草、易耗品及保洁工资，不含房租、前台人力、物业宽带及折旧；严禁将房务经营余量称为全店净利润。","cost_audit_flags":[{"cost_item":"consumables","label":"易耗品","amount":120.0,"flag":"当前120元/月折合每房每月仅2.5元，待核实是否漏计矿泉水与一次性环保浴巾"}]},"baseline":{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"cleaning_cost_per_night":4.17,"full_room_ops_cost_per_night":12.99,"extra_consumable_per_night_included":0.0},"sensitivity_cost_per_night":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"cleaning_cost_per_night":6.25,"full_room_ops_cost_per_night":19.48,"extra_consumable_per_night_included":0.0},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"cleaning_cost_per_night":5.0,"full_room_ops_cost_per_night":15.58,"extra_consumable_per_night_included":0.0},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"cleaning_cost_per_night":4.17,"full_room_ops_cost_per_night":12.99,"extra_consumable_per_night_included":0.0},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"cleaning_cost_per_night":3.57,"full_room_ops_cost_per_night":11.13,"extra_consumable_per_night_included":0.0},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"cleaning_cost_per_night":3.13,"full_room_ops_cost_per_night":9.74,"extra_consumable_per_night_included":0.0}]},"by_room_type":[{"room_type":"惠享大床房","is_hourly_room":false,"raw_variants":["惠享大床房[⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐]","惠享大床房【⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐】"],"raw_order_count":38,"effective_order_count":37,"full_refund_order_count":1,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":48.0,"effective_nights":47.0,"overnight_effective_nights":47.0,"gross_base_price":5053.64,"refund_amount":-103.42,"effective_base_price":4950.22,"merchant_promo_amount":-1973.34,"merchant_promo_abs":1973.34,"settled_amount":2976.88,"discount_rate":0.3986,"discount_rate_pct":39.86,"avg_base_per_night":105.32,"avg_settled_per_night":63.34,"high_stack_order_count":34,"high_discount_order_count":35,"high_risk_order_count":35,"baseline_economics":{"occupancy_rate":0.6,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":54.52,"room_ops_surplus_per_night":50.35,"total_direct_room_margin":2562.44,"total_room_ops_surplus":2366.45,"alert_status":"高折损预警(>35%)"},"sensitivity_matrix":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":50.11,"room_ops_surplus_per_night":43.86,"total_direct_room_margin":2355.17,"total_room_ops_surplus":2061.42,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":52.76,"room_ops_surplus_per_night":47.76,"total_direct_room_margin":2479.72,"total_room_ops_surplus":2244.72,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":54.52,"room_ops_surplus_per_night":50.35,"total_direct_room_margin":2562.44,"total_room_ops_surplus":2366.45,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":55.78,"room_ops_surplus_per_night":52.21,"total_direct_room_margin":2621.66,"total_room_ops_surplus":2453.87,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":56.73,"room_ops_surplus_per_night":53.6,"total_direct_room_margin":2666.31,"total_room_ops_surplus":2519.2,"below_low_margin_threshold":false,"is_negative_surplus":false}]},{"room_type":"舒适大床房","is_hourly_room":false,"raw_variants":["舒适大床房[⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐]","舒适大床房[⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐可包月价格优惠]"],"raw_order_count":22,"effective_order_count":21,"full_refund_order_count":1,"partial_refund_order_count":1,"hourly_room_order_count":0,"raw_nights":27.0,"effective_nights":25.0,"overnight_effective_nights":25.0,"gross_base_price":3343.53,"refund_amount":-266.5,"effective_base_price":3077.03,"merchant_promo_amount":-1317.34,"merchant_promo_abs":1317.34,"settled_amount":1759.69,"discount_rate":0.4281,"discount_rate_pct":42.81,"avg_base_per_night":123.08,"avg_settled_per_night":70.39,"high_stack_order_count":21,"high_discount_order_count":21,"high_risk_order_count":21,"baseline_economics":{"occupancy_rate":0.6,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":61.57,"room_ops_surplus_per_night":57.4,"total_direct_room_margin":1539.25,"total_room_ops_surplus":1435.0,"alert_status":"高折损预警(>35%)"},"sensitivity_matrix":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":57.16,"room_ops_surplus_per_night":50.91,"total_direct_room_margin":1429.0,"total_room_ops_surplus":1272.75,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":59.81,"room_ops_surplus_per_night":54.81,"total_direct_room_margin":1495.25,"total_room_ops_surplus":1370.25,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":61.57,"room_ops_surplus_per_night":57.4,"total_direct_room_margin":1539.25,"total_room_ops_surplus":1435.0,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":62.83,"room_ops_surplus_per_night":59.26,"total_direct_room_margin":1570.75,"total_room_ops_surplus":1481.5,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":63.78,"room_ops_surplus_per_night":60.65,"total_direct_room_margin":1594.5,"total_room_ops_surplus":1516.25,"below_low_margin_threshold":false,"is_negative_surplus":false}]},{"room_type":"特惠单人房","is_hourly_room":false,"raw_variants":["特惠单人房[⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐]"],"raw_order_count":25,"effective_order_count":23,"full_refund_order_count":2,"partial_refund_order_count":1,"hourly_room_order_count":0,"raw_nights":30.0,"effective_nights":26.0,"overnight_effective_nights":26.0,"gross_base_price":1709.24,"refund_amount":-223.92,"effective_base_price":1485.32,"merchant_promo_amount":-485.36,"merchant_promo_abs":485.36,"settled_amount":999.96,"discount_rate":0.3268,"discount_rate_pct":32.68,"avg_base_per_night":57.13,"avg_settled_per_night":38.46,"high_stack_order_count":6,"high_discount_order_count":14,"high_risk_order_count":14,"baseline_economics":{"occupancy_rate":0.6,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":29.64,"room_ops_surplus_per_night":25.47,"total_direct_room_margin":770.64,"total_room_ops_surplus":662.22,"alert_status":"正常"},"sensitivity_matrix":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":25.23,"room_ops_surplus_per_night":18.98,"total_direct_room_margin":655.98,"total_room_ops_surplus":493.48,"below_low_margin_threshold":true,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":27.88,"room_ops_surplus_per_night":22.88,"total_direct_room_margin":724.88,"total_room_ops_surplus":594.88,"below_low_margin_threshold":true,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":29.64,"room_ops_surplus_per_night":25.47,"total_direct_room_margin":770.64,"total_room_ops_surplus":662.22,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":30.9,"room_ops_surplus_per_night":27.33,"total_direct_room_margin":803.4,"total_room_ops_surplus":710.58,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":31.85,"room_ops_surplus_per_night":28.72,"total_direct_room_margin":828.1,"total_room_ops_surplus":746.72,"below_low_margin_threshold":false,"is_negative_surplus":false}]},{"room_type":"舒适双床房","is_hourly_room":false,"raw_variants":["舒适双床房[⭐赠矿泉水⭐一次性环保浴巾⭐自助洗衣⭐]"],"raw_order_count":4,"effective_order_count":4,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":0,"raw_nights":4.0,"effective_nights":4.0,"overnight_effective_nights":4.0,"gross_base_price":590.67,"refund_amount":0.0,"effective_base_price":590.67,"merchant_promo_amount":-225.16,"merchant_promo_abs":225.16,"settled_amount":365.51,"discount_rate":0.3812,"discount_rate_pct":38.12,"avg_base_per_night":147.67,"avg_settled_per_night":91.38,"high_stack_order_count":3,"high_discount_order_count":4,"high_risk_order_count":4,"baseline_economics":{"occupancy_rate":0.6,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":82.56,"room_ops_surplus_per_night":78.39,"total_direct_room_margin":330.24,"total_room_ops_surplus":313.56,"alert_status":"高折损预警(>35%)"},"sensitivity_matrix":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":78.15,"room_ops_surplus_per_night":71.9,"total_direct_room_margin":312.6,"total_room_ops_surplus":287.6,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":80.8,"room_ops_surplus_per_night":75.8,"total_direct_room_margin":323.2,"total_room_ops_surplus":303.2,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":82.56,"room_ops_surplus_per_night":78.39,"total_direct_room_margin":330.24,"total_room_ops_surplus":313.56,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":83.82,"room_ops_surplus_per_night":80.25,"total_direct_room_margin":335.28,"total_room_ops_surplus":321.0,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":84.77,"room_ops_surplus_per_night":81.64,"total_direct_room_margin":339.08,"total_room_ops_surplus":326.56,"below_low_margin_threshold":false,"is_negative_surplus":false}]},{"room_type":"连住3小时，舒适大床房","is_hourly_room":true,"raw_variants":["连住3小时，舒适大床房"],"raw_order_count":1,"effective_order_count":1,"full_refund_order_count":0,"partial_refund_order_count":0,"hourly_room_order_count":1,"raw_nights":1.0,"effective_nights":1.0,"overnight_effective_nights":0.0,"gross_base_price":48.73,"refund_amount":0.0,"effective_base_price":48.73,"merchant_promo_amount":0.0,"merchant_promo_abs":0.0,"settled_amount":48.73,"discount_rate":0.0,"discount_rate_pct":0.0,"avg_base_per_night":48.73,"avg_settled_per_night":48.73,"high_stack_order_count":0,"high_discount_order_count":0,"high_risk_order_count":0,"baseline_economics":{"occupancy_rate":0.6,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":39.91,"room_ops_surplus_per_night":35.74,"total_direct_room_margin":39.91,"total_room_ops_surplus":35.74,"alert_status":"钟点房(单独核算)"},"sensitivity_matrix":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":35.5,"room_ops_surplus_per_night":29.25,"total_direct_room_margin":35.5,"total_room_ops_surplus":29.25,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":38.15,"room_ops_surplus_per_night":33.15,"total_direct_room_margin":38.15,"total_room_ops_surplus":33.15,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":39.91,"room_ops_surplus_per_night":35.74,"total_direct_room_margin":39.91,"total_room_ops_surplus":35.74,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":41.17,"room_ops_surplus_per_night":37.6,"total_direct_room_margin":41.17,"total_room_ops_surplus":37.6,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":42.12,"room_ops_surplus_per_night":38.99,"total_direct_room_margin":42.12,"total_room_ops_surplus":38.99,"below_low_margin_threshold":false,"is_negative_surplus":false}]}],"overall_sensitivity_matrix":{"all_effective_orders":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":46.49,"room_ops_surplus_per_night":40.24,"total_direct_room_margin":4788.47,"total_room_ops_surplus":4144.72,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":49.14,"room_ops_surplus_per_night":44.14,"total_direct_room_margin":5061.42,"total_room_ops_surplus":4546.42,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":50.9,"room_ops_surplus_per_night":46.73,"total_direct_room_margin":5242.7,"total_room_ops_surplus":4813.19,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":52.16,"room_ops_surplus_per_night":48.59,"total_direct_room_margin":5372.48,"total_room_ops_surplus":5004.77,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":53.11,"room_ops_surplus_per_night":49.98,"total_direct_room_margin":5470.33,"total_room_ops_surplus":5147.94,"below_low_margin_threshold":false,"is_negative_surplus":false}],"overnight_only_orders":[{"occupancy_rate":0.4,"occupancy_rate_pct":40.0,"monthly_sold_nights":576.0,"direct_variable_cost_per_night":13.23,"full_room_ops_cost_per_night":19.48,"direct_room_margin_per_night":46.59,"room_ops_surplus_per_night":40.34,"total_direct_room_margin":4752.18,"total_room_ops_surplus":4114.68,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.5,"occupancy_rate_pct":50.0,"monthly_sold_nights":720.0,"direct_variable_cost_per_night":10.58,"full_room_ops_cost_per_night":15.58,"direct_room_margin_per_night":49.24,"room_ops_surplus_per_night":44.24,"total_direct_room_margin":5022.48,"total_room_ops_surplus":4512.48,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.6,"occupancy_rate_pct":60.0,"monthly_sold_nights":864.0,"direct_variable_cost_per_night":8.82,"full_room_ops_cost_per_night":12.99,"direct_room_margin_per_night":51.0,"room_ops_surplus_per_night":46.83,"total_direct_room_margin":5202.0,"total_room_ops_surplus":4776.66,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.7,"occupancy_rate_pct":70.0,"monthly_sold_nights":1008.0,"direct_variable_cost_per_night":7.56,"full_room_ops_cost_per_night":11.13,"direct_room_margin_per_night":52.26,"room_ops_surplus_per_night":48.69,"total_direct_room_margin":5330.52,"total_room_ops_surplus":4966.38,"below_low_margin_threshold":false,"is_negative_surplus":false},{"occupancy_rate":0.8,"occupancy_rate_pct":80.0,"monthly_sold_nights":1152.0,"direct_variable_cost_per_night":6.61,"full_room_ops_cost_per_night":9.74,"direct_room_margin_per_night":53.21,"room_ops_surplus_per_night":50.08,"total_direct_room_margin":5427.42,"total_room_ops_surplus":5108.16,"below_low_margin_threshold":false,"is_negative_surplus":false}]}},"promo_attribution_and_alerts":{"total_merchant_promo_abs":4001.2,"category_breakdown":[{"category":"天天特价","amount_abs":1604.38,"share_of_total_promo":0.401,"share_of_total_promo_pct":40.1,"order_count":57,"avg_subsidy_per_order":28.15,"raw_activities":[{"activity_name":"天天特价","amount_abs":1604.38}]},{"category":"会员等级折扣","amount_abs":1515.67,"share_of_total_promo":0.3788,"share_of_total_promo_pct":37.88,"order_count":85,"avg_subsidy_per_order":17.83,"raw_activities":[{"activity_name":"黄金会员8.5折","amount_abs":448.36},{"activity_name":"黑金会员8.5折","amount_abs":387.79},{"activity_name":"白银会员8.5折","amount_abs":259.17},{"activity_name":"白金会员8.5折","amount_abs":232.68},{"activity_name":"普通会员8.5折","amount_abs":162.44},{"activity_name":"黑钻会员8.5折","amount_abs":17.21},{"activity_name":"黑钻会员专享8.5折","amount_abs":8.02}]},{"category":"美团神券","amount_abs":457.42,"share_of_total_promo":0.1143,"share_of_total_promo_pct":11.43,"order_count":66,"avg_subsidy_per_order":6.93,"raw_activities":[{"activity_name":"美团神券","amount_abs":457.42}]},{"category":"平台付费推广工具","amount_abs":359.55,"share_of_total_promo":0.0899,"share_of_total_promo_pct":8.99,"order_count":22,"avg_subsidy_per_order":16.34,"raw_activities":[{"activity_name":"生意助手","amount_abs":230.96},{"activity_name":"满房加速器","amount_abs":128.59}]},{"category":"首住折扣","amount_abs":64.18,"share_of_total_promo":0.016,"share_of_total_promo_pct":1.6,"order_count":9,"avg_subsidy_per_order":7.13,"raw_activities":[{"activity_name":"首住折扣","amount_abs":64.18}]}],"raw_activity_breakdown":[{"activity_name":"天天特价","category":"天天特价","matched_rule":true,"amount_abs":1604.38,"share_of_total_promo":0.401,"share_of_total_promo_pct":40.1,"order_count":57,"avg_subsidy_per_order":28.15},{"activity_name":"美团神券","category":"美团神券","matched_rule":true,"amount_abs":457.42,"share_of_total_promo":0.1143,"share_of_total_promo_pct":11.43,"order_count":66,"avg_subsidy_per_order":6.93},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":448.36,"share_of_total_promo":0.1121,"share_of_total_promo_pct":11.21,"order_count":29,"avg_subsidy_per_order":15.46},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":387.79,"share_of_total_promo":0.0969,"share_of_total_promo_pct":9.69,"order_count":14,"avg_subsidy_per_order":27.7},{"activity_name":"白银会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":259.17,"share_of_total_promo":0.0648,"share_of_total_promo_pct":6.48,"order_count":14,"avg_subsidy_per_order":18.51},{"activity_name":"白金会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":232.68,"share_of_total_promo":0.0582,"share_of_total_promo_pct":5.82,"order_count":16,"avg_subsidy_per_order":14.54},{"activity_name":"生意助手","category":"平台付费推广工具","matched_rule":true,"amount_abs":230.96,"share_of_total_promo":0.0577,"share_of_total_promo_pct":5.77,"order_count":15,"avg_subsidy_per_order":15.4},{"activity_name":"普通会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":162.44,"share_of_total_promo":0.0406,"share_of_total_promo_pct":4.06,"order_count":10,"avg_subsidy_per_order":16.24},{"activity_name":"满房加速器","category":"平台付费推广工具","matched_rule":true,"amount_abs":128.59,"share_of_total_promo":0.0321,"share_of_total_promo_pct":3.21,"order_count":7,"avg_subsidy_per_order":18.37},{"activity_name":"首住折扣","category":"首住折扣","matched_rule":true,"amount_abs":64.18,"share_of_total_promo":0.016,"share_of_total_promo_pct":1.6,"order_count":9,"avg_subsidy_per_order":7.13},{"activity_name":"黑钻会员8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":17.21,"share_of_total_promo":0.0043,"share_of_total_promo_pct":0.43,"order_count":1,"avg_subsidy_per_order":17.21},{"activity_name":"黑钻会员专享8.5折","category":"会员等级折扣","matched_rule":true,"amount_abs":8.02,"share_of_total_promo":0.002,"share_of_total_promo_pct":0.2,"order_count":1,"avg_subsidy_per_order":8.02}],"unmapped_activities":[],"stacking_distribution":[{"stack_count_bucket":"0","order_count":1,"share_of_effective_orders":0.0116,"share_of_effective_orders_pct":1.16,"total_promo_abs":0.0,"settled_amount":48.73,"avg_discount_rate":0.0,"avg_discount_rate_pct":0.0},{"stack_count_bucket":"1","order_count":5,"share_of_effective_orders":0.0581,"share_of_effective_orders_pct":5.81,"total_promo_abs":40.86,"settled_amount":231.58,"avg_discount_rate":0.15,"avg_discount_rate_pct":15.0},{"stack_count_bucket":"2","order_count":16,"share_of_effective_orders":0.186,"share_of_effective_orders_pct":18.6,"total_promo_abs":392.9,"settled_amount":733.66,"avg_discount_rate":0.3488,"avg_discount_rate_pct":34.88},{"stack_count_bucket":"3","order_count":54,"share_of_effective_orders":0.6279,"share_of_effective_orders_pct":62.79,"total_promo_abs":2920.27,"settled_amount":4410.33,"avg_discount_rate":0.3984,"avg_discount_rate_pct":39.84},{"stack_count_bucket":"4+","order_count":10,"share_of_effective_orders":0.1163,"share_of_effective_orders_pct":11.63,"total_promo_abs":647.17,"settled_amount":726.45,"avg_discount_rate":0.4711,"avg_discount_rate_pct":47.11}],"top_promo_combinations":[{"combination":"会员等级折扣 + 天天特价 + 美团神券","order_count":42,"total_promo_abs":2436.26,"settled_amount":3632.29,"avg_discount_rate":0.4015,"avg_discount_rate_pct":40.15},{"combination":"会员等级折扣 + 天天特价 + 美团神券 + 首住折扣","order_count":7,"total_promo_abs":461.19,"settled_amount":568.38,"avg_discount_rate":0.4479,"avg_discount_rate_pct":44.79},{"combination":"会员等级折扣 + 平台付费推广工具 + 美团神券","order_count":10,"total_promo_abs":382.18,"settled_amount":625.31,"avg_discount_rate":0.3793,"avg_discount_rate_pct":37.93},{"combination":"会员等级折扣 + 平台付费推广工具","order_count":9,"total_promo_abs":223.53,"settled_amount":358.56,"avg_discount_rate":0.384,"avg_discount_rate_pct":38.4},{"combination":"会员等级折扣 + 天天特价 + 平台付费推广工具 + 美团神券","order_count":3,"total_promo_abs":185.99,"settled_amount":158.08,"avg_discount_rate":0.5406,"avg_discount_rate_pct":54.06},{"combination":"会员等级折扣 + 天天特价","order_count":3,"total_promo_abs":113.94,"settled_amount":211.59,"avg_discount_rate":0.35,"avg_discount_rate_pct":35.0},{"combination":"会员等级折扣 + 天天特价 + 首住折扣","order_count":2,"total_promo_abs":101.84,"settled_amount":152.73,"avg_discount_rate":0.4,"avg_discount_rate_pct":40.0},{"combination":"会员等级折扣 + 美团神券","order_count":4,"total_promo_abs":55.44,"settled_amount":163.51,"avg_discount_rate":0.2532,"avg_discount_rate_pct":25.32},{"combination":"会员等级折扣","order_count":5,"total_promo_abs":40.86,"settled_amount":231.58,"avg_discount_rate":0.15,"avg_discount_rate_pct":15.0}],"high_risk_summary":{"thresholds":{"max_allowed_promo_stack":2,"high_discount_rate":0.35},"effective_order_count":86,"over_stack_order_count":64,"over_stack_order_share":0.7442,"over_stack_order_share_pct":74.42,"high_discount_order_count":74,"high_discount_order_share":0.8605,"high_discount_order_share_pct":86.05,"union_high_risk_order_count":74,"union_high_risk_order_share":0.8605,"union_high_risk_order_share_pct":86.05,"peak_discount_rate":0.5416,"peak_discount_rate_pct":54.16,"peak_discount_order_id":"9900000000000000002","peak_discount_room_type":"舒适大床房","peak_discount_activities":["天天特价","满房加速器","白银会员8.5折","美团神券"],"by_room_type_risk":[{"room_type":"惠享大床房","effective_orders":37,"over_stack_orders":34,"over_stack_share_pct":91.89,"high_discount_orders":35,"high_discount_share_pct":94.59,"union_high_risk_orders":35,"union_high_risk_share_pct":94.59},{"room_type":"舒适大床房","effective_orders":21,"over_stack_orders":21,"over_stack_share_pct":100.0,"high_discount_orders":21,"high_discount_share_pct":100.0,"union_high_risk_orders":21,"union_high_risk_share_pct":100.0},{"room_type":"特惠单人房","effective_orders":23,"over_stack_orders":6,"over_stack_share_pct":26.09,"high_discount_orders":14,"high_discount_share_pct":60.87,"union_high_risk_orders":14,"union_high_risk_share_pct":60.87},{"room_type":"舒适双床房","effective_orders":4,"over_stack_orders":3,"over_stack_share_pct":75.0,"high_discount_orders":4,"high_discount_share_pct":100.0,"union_high_risk_orders":4,"union_high_risk_share_pct":100.0},{"room_type":"连住3小时，舒适大床房","effective_orders":1,"over_stack_orders":0,"over_stack_share_pct":0.0,"high_discount_orders":0,"high_discount_share_pct":0.0,"union_high_risk_orders":0,"union_high_risk_share_pct":0.0}]},"high_risk_orders":[{"order_id":"9900000000000000002","period":"20261102-20261108","room_type":"舒适大床房","guest_id":"住客H (D_0008)","check_in":"2026-11-05","check_out":"2026-11-06","effective_nights":1.0,"effective_base_price":109.38,"merchant_promo_abs":59.25,"settled_amount":50.13,"discount_rate":0.5416,"discount_rate_pct":54.16,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.88},{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":15.31},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":16.41},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(54.16%>35.0%)"]},{"order_id":"9900000000000000003","period":"20261109-20261115","room_type":"舒适大床房","guest_id":"住客14 (D_0014)","check_in":"2026-11-09","check_out":"2026-11-10","effective_nights":1.0,"effective_base_price":117.34,"merchant_promo_abs":63.37,"settled_amount":53.97,"discount_rate":0.5401,"discount_rate_pct":54.01,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":23.47},{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":16.43},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.86},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":17.61}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(54.01%>35.0%)"]},{"order_id":"9900000000000000004","period":"20261109-20261115","room_type":"舒适大床房","guest_id":"住客B (D_0002)","check_in":"2026-11-10","check_out":"2026-11-11","effective_nights":1.0,"effective_base_price":117.34,"merchant_promo_abs":63.37,"settled_amount":53.97,"discount_rate":0.5401,"discount_rate_pct":54.01,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":23.47},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":17.61},{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":16.43},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.86}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(54.01%>35.0%)"]},{"order_id":"9900000000000000005","period":"20261130-20261206","room_type":"舒适大床房","guest_id":"住客A (D_0001)","check_in":"2026-11-28","check_out":"2026-11-30","effective_nights":2.0,"effective_base_price":265.87,"merchant_promo_abs":119.64,"settled_amount":146.23,"discount_rate":0.45,"discount_rate_pct":45.0,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":53.18},{"activity_name":"美团神券","category":"美团神券","amount_abs":13.29},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":13.29},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":39.89}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(45.00%>35.0%)"]},{"order_id":"9900000000000000006","period":"20261123-20261129","room_type":"舒适大床房","guest_id":"住客15 (D_0015)","check_in":"2026-11-22","check_out":"2026-11-23","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":57.28,"settled_amount":70.0,"discount_rate":0.45,"discount_rate_pct":45.0,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.36},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(45.00%>35.0%)"]},{"order_id":"9900000000000000007","period":"20261130-20261206","room_type":"舒适大床房","guest_id":"住客16 (D_0016)","check_in":"2026-12-04","check_out":"2026-12-06","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":57.28,"settled_amount":70.0,"discount_rate":0.45,"discount_rate_pct":45.0,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.36},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":19.1}],"is_partial_refund":true,"risk_reasons":["超限叠加(4项>2项)","折损率超标(45.00%>35.0%)"]},{"order_id":"9900000000000000008","period":"20261214-20261220","room_type":"舒适大床房","guest_id":"住客17 (D_0017)","check_in":"2026-12-18","check_out":"2026-12-19","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":57.28,"settled_amount":70.0,"discount_rate":0.45,"discount_rate_pct":45.0,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.36},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(45.00%>35.0%)"]},{"order_id":"9900000000000000009","period":"20261116-20261122","room_type":"舒适大床房","guest_id":"住客18 (D_0018)","check_in":"2026-11-20","check_out":"2026-11-21","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":56.57,"settled_amount":70.71,"discount_rate":0.4444,"discount_rate_pct":44.44,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(44.44%>35.0%)"]},{"order_id":"9900000000000000010","period":"20261116-20261122","room_type":"舒适大床房","guest_id":"住客19 (D_0019)","check_in":"2026-11-21","check_out":"2026-11-22","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":56.57,"settled_amount":70.71,"discount_rate":0.4444,"discount_rate_pct":44.44,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":19.1}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(44.44%>35.0%)"]},{"order_id":"9900000000000000011","period":"20261130-20261206","room_type":"舒适大床房","guest_id":"住客G (D_0007)","check_in":"2026-12-01","check_out":"2026-12-02","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":56.57,"settled_amount":70.71,"discount_rate":0.4444,"discount_rate_pct":44.44,"promo_stack_count":4,"promo_categories":["会员等级折扣","天天特价","美团神券","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36}],"is_partial_refund":false,"risk_reasons":["超限叠加(4项>2项)","折损率超标(44.44%>35.0%)"]},{"order_id":"9900000000000000012","period":"20261109-20261115","room_type":"惠享大床房","guest_id":"住客F (D_0006)","check_in":"2026-11-11","check_out":"2026-11-12","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000013","period":"20261109-20261115","room_type":"惠享大床房","guest_id":"住客20 (D_0020)","check_in":"2026-11-11","check_out":"2026-11-12","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000014","period":"20261109-20261115","room_type":"惠享大床房","guest_id":"住客21 (D_0021)","check_in":"2026-11-12","check_out":"2026-11-13","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000015","period":"20261109-20261115","room_type":"惠享大床房","guest_id":"住客I (D_0009)","check_in":"2026-11-14","check_out":"2026-11-15","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000016","period":"20261109-20261115","room_type":"惠享大床房","guest_id":"住客22 (D_0022)","check_in":"2026-11-14","check_out":"2026-11-15","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000017","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客23 (D_0023)","check_in":"2026-11-16","check_out":"2026-11-17","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000018","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客B (D_0002)","check_in":"2026-11-16","check_out":"2026-11-17","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000019","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客24 (D_0024)","check_in":"2026-11-17","check_out":"2026-11-18","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000020","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客B (D_0002)","check_in":"2026-11-17","check_out":"2026-11-18","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000021","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客25 (D_0025)","check_in":"2026-11-19","check_out":"2026-11-20","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000022","period":"20261116-20261122","room_type":"惠享大床房","guest_id":"住客F (D_0006)","check_in":"2026-11-19","check_out":"2026-11-20","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000023","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客E (D_0005)","check_in":"2026-11-22","check_out":"2026-11-23","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000024","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客26 (D_0026)","check_in":"2026-11-23","check_out":"2026-11-24","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000025","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客27 (D_0027)","check_in":"2026-11-24","check_out":"2026-11-25","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000026","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客28 (D_0028)","check_in":"2026-11-26","check_out":"2026-11-27","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000027","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客29 (D_0029)","check_in":"2026-11-26","check_out":"2026-11-27","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000028","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客30 (D_0030)","check_in":"2026-11-28","check_out":"2026-11-29","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000029","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客31 (D_0031)","check_in":"2026-11-29","check_out":"2026-11-30","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000030","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客32 (D_0032)","check_in":"2026-11-29","check_out":"2026-11-30","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000031","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客33 (D_0033)","check_in":"2026-12-01","check_out":"2026-12-02","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":15.51},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000032","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客34 (D_0034)","check_in":"2026-12-04","check_out":"2026-12-05","effective_nights":1.0,"effective_base_price":103.42,"merchant_promo_abs":41.84,"settled_amount":61.58,"discount_rate":0.4046,"discount_rate_pct":40.46,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":20.68},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":15.51}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.46%>35.0%)"]},{"order_id":"9900000000000000033","period":"20261102-20261108","room_type":"惠享大床房","guest_id":"住客B (D_0002)","check_in":"2026-11-06","check_out":"2026-11-07","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":43.25,"settled_amount":64.15,"discount_rate":0.4027,"discount_rate_pct":40.27,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":16.11},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.27%>35.0%)"]},{"order_id":"9900000000000000034","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客I (D_0009)","check_in":"2026-12-05","check_out":"2026-12-06","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":43.25,"settled_amount":64.15,"discount_rate":0.4027,"discount_rate_pct":40.27,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":16.11}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.27%>35.0%)"]},{"order_id":"9900000000000000035","period":"20261207-20261213","room_type":"惠享大床房","guest_id":"住客35 (D_0035)","check_in":"2026-12-07","check_out":"2026-12-08","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":43.25,"settled_amount":64.15,"discount_rate":0.4027,"discount_rate_pct":40.27,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":16.11},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.27%>35.0%)"]},{"order_id":"9900000000000000036","period":"20261214-20261220","room_type":"惠享大床房","guest_id":"住客36 (D_0036)","check_in":"2026-12-14","check_out":"2026-12-15","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":43.25,"settled_amount":64.15,"discount_rate":0.4027,"discount_rate_pct":40.27,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":16.11}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.27%>35.0%)"]},{"order_id":"9900000000000000037","period":"20261214-20261220","room_type":"惠享大床房","guest_id":"住客37 (D_0037)","check_in":"2026-12-18","check_out":"2026-12-19","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":43.25,"settled_amount":64.15,"discount_rate":0.4027,"discount_rate_pct":40.27,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":16.11}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.27%>35.0%)"]},{"order_id":"9900000000000000038","period":"20261123-20261129","room_type":"特惠单人房","guest_id":"住客38 (D_0038)","check_in":"2026-11-24","check_out":"2026-11-25","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.44,"settled_amount":35.03,"discount_rate":0.4009,"discount_rate_pct":40.09,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":9.02},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.09%>35.0%)"]},{"order_id":"9900000000000000039","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客39 (D_0039)","check_in":"2026-12-02","check_out":"2026-12-03","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.44,"settled_amount":35.03,"discount_rate":0.4009,"discount_rate_pct":40.09,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":9.02},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":8.77},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.09%>35.0%)"]},{"order_id":"9900000000000000040","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客D (D_0004)","check_in":"2026-11-30","check_out":"2026-12-03","effective_nights":3.0,"effective_base_price":175.4,"merchant_promo_abs":70.3,"settled_amount":105.1,"discount_rate":0.4008,"discount_rate_pct":40.08,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":35.22},{"activity_name":"美团神券","category":"美团神券","amount_abs":8.77},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":26.31}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.08%>35.0%)"]},{"order_id":"9900000000000000041","period":"20261207-20261213","room_type":"惠享大床房","guest_id":"住客A (D_0001)","check_in":"2026-12-07","check_out":"2026-12-10","effective_nights":3.0,"effective_base_price":322.19,"merchant_promo_abs":128.9,"settled_amount":193.29,"discount_rate":0.4001,"discount_rate_pct":40.01,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":64.44},{"activity_name":"美团神券","category":"美团神券","amount_abs":16.11},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":48.34}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.01%>35.0%)"]},{"order_id":"9900000000000000042","period":"20261207-20261213","room_type":"惠享大床房","guest_id":"住客A (D_0001)","check_in":"2026-12-10","check_out":"2026-12-13","effective_nights":3.0,"effective_base_price":322.19,"merchant_promo_abs":128.9,"settled_amount":193.29,"discount_rate":0.4001,"discount_rate_pct":40.01,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":64.44},{"activity_name":"美团神券","category":"美团神券","amount_abs":16.11},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":48.34}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.01%>35.0%)"]},{"order_id":"9900000000000000043","period":"20261102-20261108","room_type":"舒适大床房","guest_id":"同行客群C (D_0003)","check_in":"2026-11-06","check_out":"2026-11-07","effective_nights":3.0,"effective_base_price":328.15,"merchant_promo_abs":131.26,"settled_amount":196.89,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":65.63},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":49.22},{"activity_name":"美团神券","category":"美团神券","amount_abs":16.41}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000044","period":"20261207-20261213","room_type":"惠享大床房","guest_id":"住客A (D_0001)","check_in":"2026-12-04","check_out":"2026-12-07","effective_nights":3.0,"effective_base_price":310.25,"merchant_promo_abs":124.1,"settled_amount":186.15,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":62.04},{"activity_name":"美团神券","category":"美团神券","amount_abs":15.51},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":46.54}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000045","period":"20261214-20261220","room_type":"舒适大床房","guest_id":"住客40 (D_0040)","check_in":"2026-12-18","check_out":"2026-12-20","effective_nights":2.0,"effective_base_price":254.57,"merchant_promo_abs":101.84,"settled_amount":152.73,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":50.92},{"activity_name":"美团神券","category":"美团神券","amount_abs":12.72},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":38.19}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000046","period":"20261102-20261108","room_type":"惠享大床房","guest_id":"住客41 (D_0041)","check_in":"2026-11-06","check_out":"2026-11-08","effective_nights":2.0,"effective_base_price":214.79,"merchant_promo_abs":85.93,"settled_amount":128.86,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":42.96},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":32.23},{"activity_name":"美团神券","category":"美团神券","amount_abs":10.74}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000047","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客A (D_0001)","check_in":"2026-11-30","check_out":"2026-12-02","effective_nights":2.0,"effective_base_price":206.84,"merchant_promo_abs":82.73,"settled_amount":124.11,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":41.36},{"activity_name":"美团神券","category":"美团神券","amount_abs":10.34},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":31.03}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000048","period":"20261130-20261206","room_type":"惠享大床房","guest_id":"住客A (D_0001)","check_in":"2026-12-02","check_out":"2026-12-04","effective_nights":2.0,"effective_base_price":206.84,"merchant_promo_abs":82.73,"settled_amount":124.11,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":41.36},{"activity_name":"美团神券","category":"美团神券","amount_abs":10.34},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":31.03}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000049","period":"20261116-20261122","room_type":"舒适双床房","guest_id":"住客42 (D_0042)","check_in":"2026-11-21","check_out":"2026-11-22","effective_nights":1.0,"effective_base_price":169.05,"merchant_promo_abs":67.62,"settled_amount":101.43,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":33.81},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":25.36},{"activity_name":"美团神券","category":"美团神券","amount_abs":8.45}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000050","period":"20261116-20261122","room_type":"舒适双床房","guest_id":"住客43 (D_0043)","check_in":"2026-11-21","check_out":"2026-11-22","effective_nights":1.0,"effective_base_price":169.05,"merchant_promo_abs":67.62,"settled_amount":101.43,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":33.81},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":25.36},{"activity_name":"美团神券","category":"美团神券","amount_abs":8.45}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000051","period":"20261109-20261115","room_type":"舒适大床房","guest_id":"住客44 (D_0044)","check_in":"2026-11-13","check_out":"2026-11-14","effective_nights":1.0,"effective_base_price":139.22,"merchant_promo_abs":55.69,"settled_amount":83.53,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":27.84},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.96},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":20.88}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000052","period":"20261109-20261115","room_type":"舒适大床房","guest_id":"住客45 (D_0045)","check_in":"2026-11-14","check_out":"2026-11-15","effective_nights":1.0,"effective_base_price":139.22,"merchant_promo_abs":55.69,"settled_amount":83.53,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":27.84},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.96},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":20.88}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000053","period":"20261130-20261206","room_type":"舒适大床房","guest_id":"住客46 (D_0046)","check_in":"2026-11-30","check_out":"2026-12-01","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":50.92,"settled_amount":76.36,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000054","period":"20261207-20261213","room_type":"舒适大床房","guest_id":"住客47 (D_0047)","check_in":"2026-12-07","check_out":"2026-12-08","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":50.92,"settled_amount":76.36,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","首住折扣"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"首住折扣","category":"首住折扣","amount_abs":6.36},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":19.1}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000055","period":"20261109-20261115","room_type":"舒适大床房","guest_id":"住客48 (D_0048)","check_in":"2026-11-10","check_out":"2026-11-11","effective_nights":1.0,"effective_base_price":117.34,"merchant_promo_abs":46.94,"settled_amount":70.4,"discount_rate":0.4,"discount_rate_pct":40.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":23.47},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":17.61},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.86}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(40.00%>35.0%)"]},{"order_id":"9900000000000000056","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客E (D_0005)","check_in":"2026-11-28","check_out":"2026-11-29","effective_nights":1.0,"effective_base_price":114.72,"merchant_promo_abs":45.8,"settled_amount":68.92,"discount_rate":0.3992,"discount_rate_pct":39.92,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":22.94},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":17.21}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(39.92%>35.0%)"]},{"order_id":"9900000000000000057","period":"20261116-20261122","room_type":"特惠单人房","guest_id":"住客49 (D_0049)","check_in":"2026-11-20","check_out":"2026-11-21","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.33,"settled_amount":35.14,"discount_rate":0.3991,"discount_rate_pct":39.91,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":8.77},{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.57}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.91%>35.0%)"]},{"order_id":"9900000000000000058","period":"20261123-20261129","room_type":"特惠单人房","guest_id":"住客50 (D_0050)","check_in":"2026-11-26","check_out":"2026-11-27","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.33,"settled_amount":35.14,"discount_rate":0.3991,"discount_rate_pct":39.91,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.57},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.91%>35.0%)"]},{"order_id":"9900000000000000059","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客K (D_0011)","check_in":"2026-12-01","check_out":"2026-12-02","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.33,"settled_amount":35.14,"discount_rate":0.3991,"discount_rate_pct":39.91,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.57},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.91%>35.0%)"]},{"order_id":"9900000000000000060","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客51 (D_0051)","check_in":"2026-12-03","check_out":"2026-12-04","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.33,"settled_amount":35.14,"discount_rate":0.3991,"discount_rate_pct":39.91,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.57},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.91%>35.0%)"]},{"order_id":"9900000000000000061","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客F (D_0006)","check_in":"2026-12-04","check_out":"2026-12-05","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.27,"settled_amount":35.2,"discount_rate":0.398,"discount_rate_pct":39.8,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.5},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.80%>35.0%)"]},{"order_id":"9900000000000000062","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客D (D_0004)","check_in":"2026-12-03","check_out":"2026-12-05","effective_nights":2.0,"effective_base_price":116.93,"merchant_promo_abs":46.24,"settled_amount":70.69,"discount_rate":0.3954,"discount_rate_pct":39.54,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":23.05},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":17.54}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(39.54%>35.0%)"]},{"order_id":"9900000000000000063","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客E (D_0005)","check_in":"2026-11-29","check_out":"2026-11-30","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":23.09,"settled_amount":35.38,"discount_rate":0.3949,"discount_rate_pct":39.49,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":14.32},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(39.49%>35.0%)"]},{"order_id":"9900000000000000064","period":"20261130-20261206","room_type":"舒适大床房","guest_id":"住客G (D_0007)","check_in":"2026-12-02","check_out":"2026-12-03","effective_nights":1.0,"effective_base_price":127.28,"merchant_promo_abs":50.21,"settled_amount":77.07,"discount_rate":0.3944,"discount_rate_pct":39.44,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":25.46},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":19.1},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(39.44%>35.0%)"]},{"order_id":"9900000000000000065","period":"20261123-20261129","room_type":"惠享大床房","guest_id":"住客52 (D_0052)","check_in":"2026-11-27","check_out":"2026-11-29","effective_nights":2.0,"effective_base_price":218.14,"merchant_promo_abs":85.38,"settled_amount":132.76,"discount_rate":0.3914,"discount_rate_pct":39.14,"promo_stack_count":3,"promo_categories":["会员等级折扣","天天特价","美团神券"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":43.62},{"activity_name":"美团神券","category":"美团神券","amount_abs":9.04},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":32.72}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(39.14%>35.0%)"]},{"order_id":"9900000000000000066","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客K (D_0011)","check_in":"2026-11-30","check_out":"2026-12-01","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":22.35,"settled_amount":36.12,"discount_rate":0.3823,"discount_rate_pct":38.23,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":13.58},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(38.23%>35.0%)"]},{"order_id":"9900000000000000067","period":"20261102-20261108","room_type":"舒适大床房","guest_id":"住客J (D_0010)","check_in":"2026-11-02","check_out":"2026-11-03","effective_nights":1.0,"effective_base_price":114.36,"merchant_promo_abs":42.24,"settled_amount":72.12,"discount_rate":0.3694,"discount_rate_pct":36.94,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":19.44},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":17.15},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(36.94%>35.0%)"]},{"order_id":"9900000000000000068","period":"20261102-20261108","room_type":"舒适大床房","guest_id":"住客J (D_0010)","check_in":"2026-11-03","check_out":"2026-11-04","effective_nights":1.0,"effective_base_price":114.36,"merchant_promo_abs":42.24,"settled_amount":72.12,"discount_rate":0.3694,"discount_rate_pct":36.94,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":19.44},{"activity_name":"白金会员8.5折","category":"会员等级折扣","amount_abs":17.15},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(36.94%>35.0%)"]},{"order_id":"9900000000000000069","period":"20261102-20261108","room_type":"舒适大床房","guest_id":"住客53 (D_0053)","check_in":"2026-11-03","check_out":"2026-11-04","effective_nights":1.0,"effective_base_price":114.36,"merchant_promo_abs":42.24,"settled_amount":72.12,"discount_rate":0.3694,"discount_rate_pct":36.94,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":19.44},{"activity_name":"美团神券","category":"美团神券","amount_abs":5.65},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":17.15}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(36.94%>35.0%)"]},{"order_id":"9900000000000000070","period":"20261123-20261129","room_type":"特惠单人房","guest_id":"住客54 (D_0054)","check_in":"2026-11-28","check_out":"2026-11-29","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":21.52,"settled_amount":36.95,"discount_rate":0.368,"discount_rate_pct":36.8,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":9.36},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":8.77},{"activity_name":"美团神券","category":"美团神券","amount_abs":3.39}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(36.80%>35.0%)"]},{"order_id":"9900000000000000071","period":"20261116-20261122","room_type":"特惠单人房","guest_id":"住客55 (D_0055)","check_in":"2026-11-21","check_out":"2026-11-22","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":21.32,"settled_amount":37.15,"discount_rate":0.3647,"discount_rate_pct":36.47,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":12.55},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":false,"risk_reasons":["折损率超标(36.47%>35.0%)"]},{"order_id":"9900000000000000072","period":"20261109-20261115","room_type":"舒适双床房","guest_id":"住客56 (D_0056)","check_in":"2026-11-09","check_out":"2026-11-10","effective_nights":1.0,"effective_base_price":138.22,"merchant_promo_abs":49.77,"settled_amount":88.45,"discount_rate":0.36,"discount_rate_pct":36.0,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"满房加速器","category":"平台付费推广工具","amount_abs":22.11},{"activity_name":"美团神券","category":"美团神券","amount_abs":6.92},{"activity_name":"黑金会员8.5折","category":"会员等级折扣","amount_abs":20.74}],"is_partial_refund":false,"risk_reasons":["超限叠加(3项>2项)","折损率超标(36.00%>35.0%)"]},{"order_id":"9900000000000000073","period":"20261130-20261206","room_type":"特惠单人房","guest_id":"住客57 (D_0057)","check_in":"2026-12-04","check_out":"2026-12-06","effective_nights":1.0,"effective_base_price":58.47,"merchant_promo_abs":20.77,"settled_amount":37.7,"discount_rate":0.3552,"discount_rate_pct":35.52,"promo_stack_count":3,"promo_categories":["会员等级折扣","平台付费推广工具","美团神券"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":9.07},{"activity_name":"美团神券","category":"美团神券","amount_abs":2.93},{"activity_name":"黄金会员8.5折","category":"会员等级折扣","amount_abs":8.77}],"is_partial_refund":true,"risk_reasons":["超限叠加(3项>2项)","折损率超标(35.52%>35.0%)"]},{"order_id":"9900000000000000074","period":"20261102-20261108","room_type":"舒适双床房","guest_id":"住客H (D_0008)","check_in":"2026-11-05","check_out":"2026-11-06","effective_nights":1.0,"effective_base_price":114.36,"merchant_promo_abs":40.16,"settled_amount":74.2,"discount_rate":0.3512,"discount_rate_pct":35.12,"promo_stack_count":2,"promo_categories":["会员等级折扣","平台付费推广工具"],"promo_activities":[{"activity_name":"生意助手","category":"平台付费推广工具","amount_abs":23.01},{"activity_name":"白银会员8.5折","category":"会员等级折扣","amount_abs":17.15}],"is_partial_refund":false,"risk_reasons":["折损率超标(35.12%>35.0%)"]},{"order_id":"9900000000000000075","period":"20261207-20261213","room_type":"惠享大床房","guest_id":"住客58 (D_0058)","check_in":"2026-12-12","check_out":"2026-12-13","effective_nights":1.0,"effective_base_price":107.4,"merchant_promo_abs":37.6,"settled_amount":69.8,"discount_rate":0.3501,"discount_rate_pct":35.01,"promo_stack_count":2,"promo_categories":["会员等级折扣","天天特价"],"promo_activities":[{"activity_name":"天天特价","category":"天天特价","amount_abs":21.48},{"activity_name":"普通会员8.5折","category":"会员等级折扣","amount_abs":16.11}],"is_partial_refund":false,"risk_reasons":["折损率超标(35.01%>35.0%)"]}]},"repeat_and_consecutive_guests":{"thresholds":{"repeat_guest_min_orders":2,"repeat_guest_min_nights":3.0},"summary":{"total_unique_effective_guests":66,"qualified_repeat_guest_count":13,"consecutive_split_guest_count":9,"cross_week_repeat_guest_count":5,"qualified_guests_total_orders":33,"qualified_guests_total_nights":47.0,"qualified_guests_total_settled":2689.25,"qualified_guests_total_merchant_promo_abs":1787.6,"qualified_guests_share_of_total_promo_pct":44.68,"consecutive_split_guests_total_merchant_promo_abs":1364.89,"full_refund_orders_excluded_from_repeat_count":4},"guests":[{"guest_id":"住客A (D_0001)","is_multi_guest_booking":false,"effective_order_count":6,"full_refund_order_count":0,"effective_nights":15.0,"periods_covered":["20261130-20261206","20261207-20261213"],"week_count":2,"is_cross_week":true,"total_effective_base":1634.18,"total_settled":967.18,"total_merchant_promo_abs":667.0,"avg_discount_rate":0.4082,"avg_discount_rate_pct":40.82,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":5,"consecutive_chains":[{"start_date":"2026-11-28","end_date":"2026-12-13","split_order_count":6,"total_nights":15.0,"total_merchant_promo_abs":666.99,"is_cross_week_chain":true,"periods":["20261130-20261206","20261207-20261213"],"order_ids":["9900000000000000005","9900000000000000047","9900000000000000048","9900000000000000044","9900000000000000041","9900000000000000042"],"label":"2026-11-28~2026-12-13（6单拆单连住，共15间夜，跨周）"}],"has_same_day_multi_room":false,"room_types_used":["惠享大床房","舒适大床房"],"qualification_reasons":["有效下单6次>=2次","累计15.0间夜>=3.0间夜","跨2周复购","连续拆单连住(5次衔接)"],"stay_timeline":[{"period":"20261130-20261206","order_id":"9900000000000000005","room_type":"舒适大床房","check_in":"2026-11-28","check_out":"2026-11-30","effective_nights":2.0,"settled_amount":146.22,"merchant_promo_abs":119.64,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000047","room_type":"惠享大床房","check_in":"2026-11-30","check_out":"2026-12-02","effective_nights":2.0,"settled_amount":124.11,"merchant_promo_abs":82.73,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000048","room_type":"惠享大床房","check_in":"2026-12-02","check_out":"2026-12-04","effective_nights":2.0,"settled_amount":124.11,"merchant_promo_abs":82.73,"is_partial_refund":false},{"period":"20261207-20261213","order_id":"9900000000000000044","room_type":"惠享大床房","check_in":"2026-12-04","check_out":"2026-12-07","effective_nights":3.0,"settled_amount":186.16,"merchant_promo_abs":124.1,"is_partial_refund":false},{"period":"20261207-20261213","order_id":"9900000000000000041","room_type":"惠享大床房","check_in":"2026-12-07","check_out":"2026-12-10","effective_nights":3.0,"settled_amount":193.29,"merchant_promo_abs":128.9,"is_partial_refund":false},{"period":"20261207-20261213","order_id":"9900000000000000042","room_type":"惠享大床房","check_in":"2026-12-10","check_out":"2026-12-13","effective_nights":3.0,"settled_amount":193.29,"merchant_promo_abs":128.9,"is_partial_refund":false}]},{"guest_id":"住客B (D_0002)","is_multi_guest_booking":false,"effective_order_count":4,"full_refund_order_count":0,"effective_nights":4.0,"periods_covered":["20261102-20261108","20261109-20261115","20261116-20261122"],"week_count":3,"is_cross_week":true,"total_effective_base":431.56,"total_settled":241.26,"total_merchant_promo_abs":190.3,"avg_discount_rate":0.441,"avg_discount_rate_pct":44.1,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-11-16","end_date":"2026-11-18","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":83.69,"is_cross_week_chain":false,"periods":["20261116-20261122"],"order_ids":["9900000000000000018","9900000000000000020"],"label":"2026-11-16~2026-11-18（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["惠享大床房","舒适大床房"],"qualification_reasons":["有效下单4次>=2次","累计4.0间夜>=3.0间夜","跨3周复购","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261102-20261108","order_id":"9900000000000000033","room_type":"惠享大床房","check_in":"2026-11-06","check_out":"2026-11-07","effective_nights":1.0,"settled_amount":64.15,"merchant_promo_abs":43.25,"is_partial_refund":false},{"period":"20261109-20261115","order_id":"9900000000000000004","room_type":"舒适大床房","check_in":"2026-11-10","check_out":"2026-11-11","effective_nights":1.0,"settled_amount":53.97,"merchant_promo_abs":63.37,"is_partial_refund":false},{"period":"20261116-20261122","order_id":"9900000000000000018","room_type":"惠享大床房","check_in":"2026-11-16","check_out":"2026-11-17","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false},{"period":"20261116-20261122","order_id":"9900000000000000020","room_type":"惠享大床房","check_in":"2026-11-17","check_out":"2026-11-18","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false}]},{"guest_id":"同行客群C (D_0003)","is_multi_guest_booking":true,"effective_order_count":1,"full_refund_order_count":0,"effective_nights":3.0,"periods_covered":["20261102-20261108"],"week_count":1,"is_cross_week":false,"total_effective_base":328.15,"total_settled":196.89,"total_merchant_promo_abs":131.26,"avg_discount_rate":0.4,"avg_discount_rate_pct":40.0,"has_consecutive_split_stay":false,"consecutive_split_pairs_count":0,"consecutive_chains":[],"has_same_day_multi_room":true,"room_types_used":["舒适大床房"],"qualification_reasons":["累计3.0间夜>=3.0间夜","同日多间/多人同行"],"stay_timeline":[{"period":"20261102-20261108","order_id":"9900000000000000043","room_type":"舒适大床房","check_in":"2026-11-06","check_out":"2026-11-07","effective_nights":3.0,"settled_amount":196.89,"merchant_promo_abs":131.26,"is_partial_refund":false}]},{"guest_id":"住客D (D_0004)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":5.0,"periods_covered":["20261130-20261206"],"week_count":1,"is_cross_week":false,"total_effective_base":292.33,"total_settled":175.79,"total_merchant_promo_abs":116.54,"avg_discount_rate":0.3987,"avg_discount_rate_pct":39.87,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-11-30","end_date":"2026-12-05","split_order_count":2,"total_nights":5.0,"total_merchant_promo_abs":116.54,"is_cross_week_chain":false,"periods":["20261130-20261206"],"order_ids":["9900000000000000040","9900000000000000062"],"label":"2026-11-30~2026-12-05（2单拆单连住，共5间夜）"}],"has_same_day_multi_room":false,"room_types_used":["特惠单人房"],"qualification_reasons":["有效下单2次>=2次","累计5.0间夜>=3.0间夜","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261130-20261206","order_id":"9900000000000000040","room_type":"特惠单人房","check_in":"2026-11-30","check_out":"2026-12-03","effective_nights":3.0,"settled_amount":105.1,"merchant_promo_abs":70.3,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000062","room_type":"特惠单人房","check_in":"2026-12-03","check_out":"2026-12-05","effective_nights":2.0,"settled_amount":70.69,"merchant_promo_abs":46.24,"is_partial_refund":false}]},{"guest_id":"住客E (D_0005)","is_multi_guest_booking":false,"effective_order_count":3,"full_refund_order_count":0,"effective_nights":3.0,"periods_covered":["20261123-20261129","20261130-20261206"],"week_count":2,"is_cross_week":true,"total_effective_base":276.6,"total_settled":165.87,"total_merchant_promo_abs":110.73,"avg_discount_rate":0.4003,"avg_discount_rate_pct":40.03,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-11-28","end_date":"2026-11-30","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":68.88,"is_cross_week_chain":true,"periods":["20261123-20261129","20261130-20261206"],"order_ids":["9900000000000000056","9900000000000000063"],"label":"2026-11-28~2026-11-30（2单拆单连住，共2间夜，跨周）"}],"has_same_day_multi_room":false,"room_types_used":["惠享大床房","特惠单人房"],"qualification_reasons":["有效下单3次>=2次","累计3.0间夜>=3.0间夜","跨2周复购","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261123-20261129","order_id":"9900000000000000023","room_type":"惠享大床房","check_in":"2026-11-22","check_out":"2026-11-23","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false},{"period":"20261123-20261129","order_id":"9900000000000000056","room_type":"惠享大床房","check_in":"2026-11-28","check_out":"2026-11-29","effective_nights":1.0,"settled_amount":68.92,"merchant_promo_abs":45.8,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000063","room_type":"特惠单人房","check_in":"2026-11-29","check_out":"2026-11-30","effective_nights":1.0,"settled_amount":35.38,"merchant_promo_abs":23.09,"is_partial_refund":false}]},{"guest_id":"住客F (D_0006)","is_multi_guest_booking":false,"effective_order_count":3,"full_refund_order_count":0,"effective_nights":3.0,"periods_covered":["20261109-20261115","20261116-20261122","20261130-20261206"],"week_count":3,"is_cross_week":true,"total_effective_base":265.29,"total_settled":158.34,"total_merchant_promo_abs":106.95,"avg_discount_rate":0.4031,"avg_discount_rate_pct":40.31,"has_consecutive_split_stay":false,"consecutive_split_pairs_count":0,"consecutive_chains":[],"has_same_day_multi_room":false,"room_types_used":["惠享大床房","特惠单人房"],"qualification_reasons":["有效下单3次>=2次","累计3.0间夜>=3.0间夜","跨3周复购"],"stay_timeline":[{"period":"20261109-20261115","order_id":"9900000000000000012","room_type":"惠享大床房","check_in":"2026-11-11","check_out":"2026-11-12","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false},{"period":"20261116-20261122","order_id":"9900000000000000022","room_type":"惠享大床房","check_in":"2026-11-19","check_out":"2026-11-20","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000061","room_type":"特惠单人房","check_in":"2026-12-04","check_out":"2026-12-05","effective_nights":1.0,"settled_amount":35.2,"merchant_promo_abs":23.27,"is_partial_refund":false}]},{"guest_id":"住客G (D_0007)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261130-20261206"],"week_count":1,"is_cross_week":false,"total_effective_base":254.58,"total_settled":147.8,"total_merchant_promo_abs":106.78,"avg_discount_rate":0.4194,"avg_discount_rate_pct":41.94,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-12-01","end_date":"2026-12-03","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":106.77,"is_cross_week_chain":false,"periods":["20261130-20261206"],"order_ids":["9900000000000000011","9900000000000000064"],"label":"2026-12-01~2026-12-03（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["舒适大床房"],"qualification_reasons":["有效下单2次>=2次","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261130-20261206","order_id":"9900000000000000011","room_type":"舒适大床房","check_in":"2026-12-01","check_out":"2026-12-02","effective_nights":1.0,"settled_amount":70.72,"merchant_promo_abs":56.57,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000064","room_type":"舒适大床房","check_in":"2026-12-02","check_out":"2026-12-03","effective_nights":1.0,"settled_amount":77.08,"merchant_promo_abs":50.21,"is_partial_refund":false}]},{"guest_id":"住客H (D_0008)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261102-20261108"],"week_count":1,"is_cross_week":false,"total_effective_base":223.75,"total_settled":124.34,"total_merchant_promo_abs":99.41,"avg_discount_rate":0.4443,"avg_discount_rate_pct":44.43,"has_consecutive_split_stay":false,"consecutive_split_pairs_count":0,"consecutive_chains":[],"has_same_day_multi_room":true,"room_types_used":["舒适双床房","舒适大床房"],"qualification_reasons":["有效下单2次>=2次","同日多间/多人同行"],"stay_timeline":[{"period":"20261102-20261108","order_id":"9900000000000000002","room_type":"舒适大床房","check_in":"2026-11-05","check_out":"2026-11-06","effective_nights":1.0,"settled_amount":50.14,"merchant_promo_abs":59.25,"is_partial_refund":false},{"period":"20261102-20261108","order_id":"9900000000000000074","room_type":"舒适双床房","check_in":"2026-11-05","check_out":"2026-11-06","effective_nights":1.0,"settled_amount":74.2,"merchant_promo_abs":40.16,"is_partial_refund":false}]},{"guest_id":"住客I (D_0009)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261109-20261115","20261130-20261206"],"week_count":2,"is_cross_week":true,"total_effective_base":210.81,"total_settled":125.72,"total_merchant_promo_abs":85.09,"avg_discount_rate":0.4036,"avg_discount_rate_pct":40.36,"has_consecutive_split_stay":false,"consecutive_split_pairs_count":0,"consecutive_chains":[],"has_same_day_multi_room":false,"room_types_used":["惠享大床房"],"qualification_reasons":["有效下单2次>=2次","跨2周复购"],"stay_timeline":[{"period":"20261109-20261115","order_id":"9900000000000000015","room_type":"惠享大床房","check_in":"2026-11-14","check_out":"2026-11-15","effective_nights":1.0,"settled_amount":61.57,"merchant_promo_abs":41.84,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000034","room_type":"惠享大床房","check_in":"2026-12-05","check_out":"2026-12-06","effective_nights":1.0,"settled_amount":64.15,"merchant_promo_abs":43.25,"is_partial_refund":false}]},{"guest_id":"住客J (D_0010)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261102-20261108"],"week_count":1,"is_cross_week":false,"total_effective_base":228.72,"total_settled":144.24,"total_merchant_promo_abs":84.48,"avg_discount_rate":0.3694,"avg_discount_rate_pct":36.94,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-11-02","end_date":"2026-11-04","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":84.48,"is_cross_week_chain":false,"periods":["20261102-20261108"],"order_ids":["9900000000000000067","9900000000000000068"],"label":"2026-11-02~2026-11-04（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["舒适大床房"],"qualification_reasons":["有效下单2次>=2次","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261102-20261108","order_id":"9900000000000000067","room_type":"舒适大床房","check_in":"2026-11-02","check_out":"2026-11-03","effective_nights":1.0,"settled_amount":72.12,"merchant_promo_abs":42.24,"is_partial_refund":false},{"period":"20261102-20261108","order_id":"9900000000000000068","room_type":"舒适大床房","check_in":"2026-11-03","check_out":"2026-11-04","effective_nights":1.0,"settled_amount":72.12,"merchant_promo_abs":42.24,"is_partial_refund":false}]},{"guest_id":"住客K (D_0011)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261130-20261206"],"week_count":1,"is_cross_week":false,"total_effective_base":116.92,"total_settled":71.24,"total_merchant_promo_abs":45.68,"avg_discount_rate":0.3907,"avg_discount_rate_pct":39.07,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-11-30","end_date":"2026-12-02","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":45.69,"is_cross_week_chain":false,"periods":["20261130-20261206"],"order_ids":["9900000000000000066","9900000000000000059"],"label":"2026-11-30~2026-12-02（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["特惠单人房"],"qualification_reasons":["有效下单2次>=2次","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261130-20261206","order_id":"9900000000000000066","room_type":"特惠单人房","check_in":"2026-11-30","check_out":"2026-12-01","effective_nights":1.0,"settled_amount":36.11,"merchant_promo_abs":22.35,"is_partial_refund":false},{"period":"20261130-20261206","order_id":"9900000000000000059","room_type":"特惠单人房","check_in":"2026-12-01","check_out":"2026-12-02","effective_nights":1.0,"settled_amount":35.13,"merchant_promo_abs":23.33,"is_partial_refund":false}]},{"guest_id":"住客L (D_0012)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261207-20261213"],"week_count":1,"is_cross_week":false,"total_effective_base":106.98,"total_settled":79.64,"total_merchant_promo_abs":27.34,"avg_discount_rate":0.2556,"avg_discount_rate_pct":25.56,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-12-10","end_date":"2026-12-12","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":27.35,"is_cross_week_chain":false,"periods":["20261207-20261213"],"order_ids":["9900000000000000076","9900000000000000077"],"label":"2026-12-10~2026-12-12（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["特惠单人房"],"qualification_reasons":["有效下单2次>=2次","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261207-20261213","order_id":"9900000000000000076","room_type":"特惠单人房","check_in":"2026-12-10","check_out":"2026-12-11","effective_nights":1.0,"settled_amount":39.82,"merchant_promo_abs":13.67,"is_partial_refund":false},{"period":"20261207-20261213","order_id":"9900000000000000077","room_type":"特惠单人房","check_in":"2026-12-11","check_out":"2026-12-12","effective_nights":1.0,"settled_amount":39.82,"merchant_promo_abs":13.67,"is_partial_refund":false}]},{"guest_id":"住客M (D_0013)","is_multi_guest_booking":false,"effective_order_count":2,"full_refund_order_count":0,"effective_nights":2.0,"periods_covered":["20261214-20261220"],"week_count":1,"is_cross_week":false,"total_effective_base":106.98,"total_settled":90.94,"total_merchant_promo_abs":16.04,"avg_discount_rate":0.1499,"avg_discount_rate_pct":14.99,"has_consecutive_split_stay":true,"consecutive_split_pairs_count":1,"consecutive_chains":[{"start_date":"2026-12-13","end_date":"2026-12-15","split_order_count":2,"total_nights":2.0,"total_merchant_promo_abs":16.05,"is_cross_week_chain":false,"periods":["20261214-20261220"],"order_ids":["9900000000000000078","9900000000000000079"],"label":"2026-12-13~2026-12-15（2单拆单连住，共2间夜）"}],"has_same_day_multi_room":false,"room_types_used":["特惠单人房"],"qualification_reasons":["有效下单2次>=2次","连续拆单连住(1次衔接)"],"stay_timeline":[{"period":"20261214-20261220","order_id":"9900000000000000078","room_type":"特惠单人房","check_in":"2026-12-13","check_out":"2026-12-14","effective_nights":1.0,"settled_amount":45.47,"merchant_promo_abs":8.02,"is_partial_refund":false},{"period":"20261214-20261220","order_id":"9900000000000000079","room_type":"特惠单人房","check_in":"2026-12-14","check_out":"2026-12-15","effective_nights":1.0,"settled_amount":45.47,"merchant_promo_abs":8.02,"is_partial_refund":false}]}]}};
+    window.__INSIGHTS_DATA__ = {"executive_summary":"示例门店「青禾城市公寓（示例演示店）」本周期（2026.10.19–12.27）累计有效 86 单 / 103 间夜，美团结算实收 6,150.77 元，整体有效自促折损率达 39.41%（让利 4,001.20 元）；60% 基准出租率下房务经营余量总额 4,813.19 元（单夜 46.73 元），主要漏损来自 3 重及以上优惠叠加失控（占 74.42%）与特惠单人房低余量（25.47 元/夜），且 13 位连住/复购客占用了 44.68% 的全店自促。","key_findings":["多重优惠叠加失控：74.42% 有效订单（64/86 单）触发 3 重及以上活动叠加，86.05% 订单折损率突破 35% 红线；天天特价（40.10%）与会员等级折扣（37.88%）合计占总让利 77.98%，单笔峰值折损率高达 54.16%。","低价房型安全垫偏薄：特惠单人房单夜均实收 38.46 元，60% 基准出租率下房务经营余量仅 25.47 元/夜（低于 25 元预警线），在 40% 淡季出租率下进一步压缩至 18.98 元/夜；平台付费推广工具（生意助手+满房加速器）累计让利 359.55 元（占 8.99%）。","连住拆单客私域转化价值极高：13 位达标连住/复购客（含 9 位连续拆单客）累计消耗商家自促 1,787.60 元（占全店 44.68%）；榜首长住客 住客A (D_0001) 跨 2 周连续拆单 6 次住 15 晚，单客即产生 667.00 元平台自促让利。"],"action_plan":[{"priority":"P0","tag":"止损 · 促销防叠加","title":"收紧特惠房与大床房的多重活动叠加规则","detail":"在美团商家后台设置促销互斥：对【特惠单人房】关闭【生意助手】或禁止与【会员8.5折】叠加，守住单夜 25 元房务经营余量底线；对【舒适大床房】与【惠享大床房】取消【天天特价】与【满房加速器】/【美团神券】的三重以上叠加，将最高叠加项数控制在 2 项以内。","expected_impact":"消除 40%–54.16% 极端折损单，推动整体有效折损率由 39.41% 回落至 30%–35% 合理区间。"},{"priority":"P1","tag":"增收 · 连住转私域","title":"推行前台“首晚加微 + 续住直订”拦截流程","detail":"针对入住 2 晚及以上或有续房意向的客人（本周期检出 9 位连续拆单客与 5 位跨周复购客），在首晚办理入住或次日续房前引导添加门店微信，提供“免换房 + 免费延时退房至 14:00 + 持平线上实付价”的直订方案。","expected_impact":"重点承接 13 位连住/复购客（累计自促 1,787.60 元，其中连续拆单客 1,364.89 元），显著降低重复让利损耗。"},{"priority":"P2","tag":"运维 · 成本池核验","title":"核实月度易耗品真实口径并按季校准出租率","detail":"当前配置月度易耗品仅报 120 元（每房每月 2.5 元），建议核实是否漏计矿泉水与一次性浴巾；核实后更新 config/cost_and_rules.json，并在上方交互模拟器中切换【核验假设 1,200元】预演真实安全边际。","expected_impact":"消除房务变动成本低估风险，让淡旺季定价与促销开关具备可靠的财务底线参考。"}],"private_domain_script":"您好！欢迎入住青禾城市公寓，希望您今晚休息得舒心～看到您这边行程可能需要多住几天，为了方便您不用每天重新下单、也不用担心续房要换房间，您可以直接加一下我们前台的专属微信。后续续住直接微信跟我们说一声就行，我们帮您保留原房间不用搬行李，还能免费赠送延迟退房到下午 2 点，价格直接按您线上实付同价（省去每天领券下单的麻烦）。入住期间需要矿泉水、洗衣或周边美食攻略，微信随时找我都可以！"};
+  </script>
+
+  <!-- 业务渲染与实时交互脚本 -->
+  <script>
+    (function () {
+      var AUDIT = window.__AUDIT_DATA__ || {};
+      var INSIGHTS = window.__INSIGHTS_DATA__ || {};
+
+      var meta = AUDIT.meta || {};
+      var reconSummary = AUDIT.reconciliation_summary || {};
+      var reconWarnings = AUDIT.reconciliation_warnings || [];
+      var overall = (AUDIT.overall_and_weekly_trends || {}).overall || {};
+      var weekly = (AUDIT.overall_and_weekly_trends || {}).weekly_trends || [];
+      var rtModel = AUDIT.room_type_and_cost_model || {};
+      var costAlloc = rtModel.cost_allocation_model || {};
+      var byRoomType = rtModel.by_room_type || [];
+      var promo = AUDIT.promo_attribution_and_alerts || {};
+      var repeat = AUDIT.repeat_and_consecutive_guests || {};
+
+      var monthlyCosts = costAlloc.monthly_costs || {};
+      var varMap = monthlyCosts.variable_and_semi_variable || {};
+      var fixedMap = monthlyCosts.fixed_room_ops || {};
+      var overrideCfg = monthlyCosts.per_night_extra_consumable_override || {};
+      var totalRooms = Number(costAlloc.total_rooms || 48);
+      var daysPerMonth = Number(costAlloc.days_per_month || 30);
+      var monthlyCapacity = totalRooms * daysPerMonth;
+      var baselineOccPct = Math.round(Number((costAlloc.baseline || {}).occupancy_rate || 0.6) * 100);
+      var cleaningMonthly = Number(monthlyCosts.fixed_room_ops_subtotal || 0);
+      var rawConsumablesMonthly = Number((varMap.consumables || {}).amount || 0);
+      var otherVarMonthly = Number(monthlyCosts.variable_and_semi_variable_subtotal || 0) - rawConsumablesMonthly;
+      var extraPerNight = Number(overrideCfg.effective_applied_per_night || 0);
+
+      var highDiscThr = Number(((promo.high_risk_summary || {}).thresholds || {}).high_discount_rate || 0.35);
+      var lowMarginThr = Number(((rtModel.thresholds || {}).low_room_margin_per_night) || 25.0);
+
+      // Utility formatters
+      function fmtMoney(v) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return "¥" + Number(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function fmtNum(v, d) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return Number(v).toLocaleString("zh-CN", { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function fmtPct(v) {
+        if (v === null || v === undefined || isNaN(v)) return "--";
+        return Number(v).toFixed(2) + "%";
+      }
+      function fmtPeriodShort(p) {
+        if (!p || p.indexOf("-") < 0) return p || "";
+        var parts = p.split("-");
+        if (parts[0].length === 8) {
+          return parts[0].slice(4, 6) + "/" + parts[0].slice(6, 8);
+        }
+        return p;
+      }
+      function fmtCoverage(c) {
+        if (!c || c.indexOf("-") < 0) return c || "--";
+        var parts = c.split("-");
+        if (parts[0].length === 8 && parts[1].length === 8) {
+          return parts[0].slice(0, 4) + "." + parts[0].slice(4, 6) + "." + parts[0].slice(6, 8) +
+            " – " + parts[1].slice(0, 4) + "." + parts[1].slice(4, 6) + "." + parts[1].slice(6, 8);
+        }
+        return c;
+      }
+      function escHtml(s) {
+        return String(s === null || s === undefined ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Simulator State
+      var simState = {
+        occPct: baselineOccPct,
+        includeCleaning: true,
+        consumableMode: "reported", // "reported" | "audited" (1200)
+        trendMetric: "settled" // "settled" | "discount" | "nights"
+      };
+
+      // Chart instances
+      var trendChartInst = null;
+      var roomMarginChartInst = null;
+      var promoCatChartInst = null;
+      var promoStackChartInst = null;
+
+      // 1. Render Static Header, Recon Bar, Static KPIs, Verdict, Actions, Repeat Table
+      function renderStaticSections() {
+        var storeName = meta.store_name || "美团渠道经营诊断看板";
+        document.getElementById("storeNameTitle").textContent = storeName + " · 经营诊断看板";
+        document.getElementById("periodBadge").textContent =
+          fmtCoverage(meta.date_coverage) + " · " + (meta.total_weeks_count || weekly.length) + "周（" + (meta.active_weeks_count || 0) + "活跃周）";
+        document.getElementById("metaSummaryText").textContent =
+          "房量 " + totalRooms + " 间 · 配置版本 v" + (meta.config_version || "1.1.0") + " · 生成于 " + (meta.generated_at || "");
+
+        // Reconciliation Bar
+        var reconEl = document.getElementById("reconBar");
+        var l1 = reconSummary.layer1_all_passed !== false;
+        var l2 = reconSummary.layer2_all_passed !== false;
+        var statusHtml = "";
+        if (l1 && l2) {
+          statusHtml += '<div class="recon-row recon-pass">' +
+            '<div><strong>✓ 三层账实勾稽通过（0.00 元误差）</strong> · 全部 ' + (meta.files_count || meta.total_weeks_count || 0) +
+            ' 份账单[总表 ↔ 订单详情 ↔ 商家自促明细]核对一致</div>' +
+            '<div class="tabular">调整明细 ' + ((reconSummary.exception_sheets_totals || {}).adjust_records_count || 0) +
+            ' 条 · 公益明细 ' + ((reconSummary.exception_sheets_totals || {}).charity_records_count || 0) +
+            ' 条 · 预充值商促 ' + ((reconSummary.exception_sheets_totals || {}).prepaid_promo_records_count || 0) + ' 条</div>' +
+            '</div>';
+        } else {
+          statusHtml += '<div class="recon-row recon-fail">' +
+            '<div><strong>✕ 账实勾稽存在差异，请优先复核下方明细</strong></div>' +
+            '</div>';
+        }
+
+        var highlightWarnings = reconWarnings.filter(function (w) {
+          return w.severity === "HIGH" || w.severity === "MEDIUM" || w.code === "UNMAPPED_PROMO_ACTIVITIES" || w.code === "COST_PARAM_AUDIT_FLAG" || w.code === "HOURLY_ROOM_DETECTED";
+        });
+        if (reconWarnings.length > 0) {
+          var refundCnt = (reconSummary.exception_sheets_totals || {}).refund_orders_count || 0;
+          var refundAmt = (reconSummary.exception_sheets_totals || {}).refund_amount_total || 0;
+          var summaryHeadline = "⚠ 账单巡检提示（共 " + reconWarnings.length + " 条）";
+          if (refundCnt > 0) {
+            summaryHeadline += "：含 " + refundCnt + " 笔退款单（承担退款 " + fmtMoney(refundAmt) + "），经营口径已自动折算有效间夜与净底价";
+          }
+          var listHtml = reconWarnings.map(function (w) {
+            return '<div class="recon-warn-item">' +
+              '<span class="sev-tag sev-' + escHtml(w.severity || "INFO") + '">' + escHtml(w.severity || "INFO") + '</span>' +
+              '<span>' + escHtml(w.message) + '</span>' +
+              '</div>';
+          }).join("");
+          statusHtml += '<details class="recon-warn-box"' + (highlightWarnings.some(function(w){return w.severity === "HIGH";}) ? ' open' : '') + '>' +
+            '<summary><span>' + escHtml(summaryHeadline) + '</span><span style="font-size:11.5px;text-decoration:underline;">点击展开/收起明细</span></summary>' +
+            '<div class="recon-warn-list">' + listHtml + '</div>' +
+            '</details>';
+        }
+        reconEl.innerHTML = statusHtml;
+
+        // Static KPIs 1-3
+        var refTotalCnt = Number(overall.full_refund_order_count || 0) + Number(overall.partial_refund_order_count || 0);
+        document.getElementById("kpiNights").textContent = fmtNum(overall.effective_nights, 0) + " 间夜";
+        document.getElementById("kpiNightsSub").textContent =
+          "原始 " + (overall.raw_order_count || 0) + " 单 / 有效 " + (overall.effective_order_count || 0) + " 单 · 含 " + refTotalCnt + " 笔退款单";
+
+        document.getElementById("kpiSettled").textContent = fmtMoney(overall.settled_amount);
+        document.getElementById("kpiSettledSub").textContent =
+          "单夜均实收 " + fmtMoney(overall.avg_settled_per_night) + " · 有效底价 " + fmtMoney(overall.effective_base_price);
+
+        var discEl = document.getElementById("kpiDiscount");
+        var drPct = Number(overall.discount_rate_pct || 0);
+        discEl.textContent = fmtPct(drPct);
+        discEl.className = "kpi-value tabular " + (drPct > highDiscThr * 100 ? "text-red" : (drPct > 25 ? "text-amber" : "text-teal"));
+        document.getElementById("kpiDiscountSub").textContent =
+          "门店自促让利 " + fmtMoney(overall.merchant_promo_abs) + "（预警线 " + (highDiscThr * 100).toFixed(0) + "%）";
+
+        // Executive Summary & Key Findings
+        document.getElementById("executiveSummary").textContent = INSIGHTS.executive_summary || "暂无核心诊断说明";
+        var kfGrid = document.getElementById("keyFindingsGrid");
+        var findings = INSIGHTS.key_findings || [];
+        kfGrid.innerHTML = findings.slice(0, 3).map(function (item, idx) {
+          var text = typeof item === "string" ? item : ((item.title ? "<strong>" + escHtml(item.title) + "：</strong>" : "") + escHtml(item.detail || ""));
+          var safeBody = typeof item === "string" ? escHtml(item) : text;
+          return '<div class="finding-item"><span class="finding-num">' + (idx + 1) + '</span><div>' + safeBody + '</div></div>';
+        }).join("");
+
+        // Simulator control labels from raw config
+        document.getElementById("cleaningToggleLabel").textContent =
+          "计入保洁工资（" + fmtNum(cleaningMonthly, 0) + "元/月）";
+        document.getElementById("consReportedBtn").textContent =
+          "原报 " + fmtNum(rawConsumablesMonthly, 0) + "元";
+        var slider = document.getElementById("occSlider");
+        slider.value = String(simState.occPct);
+
+        // Promo Callouts & Category Note
+        var hr = promo.high_risk_summary || {};
+        document.getElementById("calloutOverStack").textContent = fmtPct(hr.over_stack_order_share_pct || 0);
+        document.getElementById("calloutOverStackSub").textContent =
+          (hr.over_stack_order_count || 0) + " / " + (hr.effective_order_count || 0) + " 笔有效单触发超限叠加（>2 项）";
+        document.getElementById("calloutPeakDisc").textContent = fmtPct(hr.peak_discount_rate_pct || 0);
+        document.getElementById("calloutPeakDiscSub").textContent =
+          (hr.peak_discount_room_type || "") + " · " + (hr.peak_discount_activities || []).join(" + ");
+
+        var catBreakdown = promo.category_breakdown || [];
+        var topNotes = catBreakdown.slice(0, 4).map(function (c) {
+          var sub = (c.raw_activities || []).length > 1
+            ? "（含 " + c.raw_activities.slice(0, 3).map(function (a) { return a.activity_name; }).join("、") + (c.raw_activities.length > 3 ? "等" : "") + "）"
+            : "";
+          return "<strong>" + escHtml(c.category) + "</strong> " + fmtMoney(c.amount_abs) + "（" + fmtPct(c.share_of_total_promo_pct) + "）" + escHtml(sub);
+        }).join(" &nbsp;|&nbsp; ");
+        document.getElementById("promoCategoryNote").innerHTML = "核心让利构成：" + topNotes;
+
+        // Action Plan Cards
+        var actions = INSIGHTS.action_plan || [];
+        document.getElementById("actionPlanGrid").innerHTML = actions.map(function (act) {
+          var prio = act.priority || "P1";
+          return '<div class="action-card prio-' + escHtml(prio) + '">' +
+            '<div class="action-head">' +
+            '<span class="prio-pill ' + escHtml(prio) + '">' + escHtml(prio) + '</span>' +
+            '<span class="action-tag">' + escHtml(act.tag || "") + '</span>' +
+            '</div>' +
+            '<div class="action-title">' + escHtml(act.title || "") + '</div>' +
+            '<div class="action-detail">' + escHtml(act.detail || "") + '</div>' +
+            '<div class="action-impact">预期效果：' + escHtml(act.expected_impact || "--") + '</div>' +
+            '</div>';
+        }).join("");
+
+        // Repeat Guests Workbench
+        var rgSum = repeat.summary || {};
+        var rgList = repeat.guests || [];
+        document.getElementById("repeatGuestSubtitle").textContent =
+          "共识别 " + (rgSum.qualified_repeat_guest_count || 0) + " 位高价值连住/复购客（含 " +
+          (rgSum.consecutive_split_guest_count || 0) + " 位连续拆单客），累计产生门店自促让利 " +
+          fmtMoney(rgSum.qualified_guests_total_merchant_promo_abs) + "（占全店总自促 " +
+          fmtPct(rgSum.qualified_guests_share_of_total_promo_pct) + "）";
+
+        var tbody = document.getElementById("repeatGuestTbody");
+        if (rgList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748B;padding:20px;">本周期暂无达标连住或复购客户</td></tr>';
+        } else {
+          tbody.innerHTML = rgList.map(function (g) {
+            var badges = [];
+            if (g.has_consecutive_split_stay) {
+              badges.push('<span class="badge badge-split">连续拆单 · ' + g.consecutive_split_pairs_count + '次衔接</span>');
+            }
+            if (g.is_cross_week) {
+              badges.push('<span class="badge badge-cross">跨 ' + g.week_count + ' 周复购</span>');
+            }
+            if (g.has_same_day_multi_room) {
+              badges.push('<span class="badge badge-multi">同日多间</span>');
+            }
+            var chainText = (g.consecutive_chains || []).map(function (c) { return c.label; }).join("；");
+            return '<tr>' +
+              '<td><strong>' + escHtml(g.guest_id) + '</strong></td>' +
+              '<td class="num-col">' + escHtml(g.effective_order_count) + ' 单</td>' +
+              '<td class="num-col">' + fmtNum(g.effective_nights, 0) + ' 晚</td>' +
+              '<td class="num-col">' + fmtMoney(g.total_settled) + '</td>' +
+              '<td class="num-col" style="color:#DC2626;font-weight:600;">' + fmtMoney(g.total_merchant_promo_abs) + '</td>' +
+              '<td><div class="tag-stack">' + badges.join("") + '</div>' +
+              (chainText ? '<div class="chain-sub">' + escHtml(chainText) + '</div>' : '') + '</td>' +
+              '</tr>';
+          }).join("");
+        }
+
+        // Private domain script + copy handler
+        var scriptText = INSIGHTS.private_domain_script || "暂无话术配置";
+        document.getElementById("privateScriptBody").textContent = scriptText;
+        var copyBtn = document.getElementById("copyScriptBtn");
+        copyBtn.addEventListener("click", function () {
+          function onCopied() {
+            copyBtn.textContent = "✓ 已复制";
+            copyBtn.classList.add("copied");
+            setTimeout(function () {
+              copyBtn.textContent = "一键复制话术";
+              copyBtn.classList.remove("copied");
+            }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(scriptText).then(onCopied).catch(function () {
+              fallbackCopy(scriptText, onCopied);
+            });
+          } else {
+            fallbackCopy(scriptText, onCopied);
+          }
+        });
+
+        document.getElementById("footerNote").textContent =
+          "本看板由 meituan-hotel-profit-audit V1.1 确定性引擎自动渲染 · 所有金额与比率均源于结构化结算审计数据，严禁替代全盘财务报表。";
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function round2(v) {
+        return Math.round((Number(v) + (v >= 0 ? 1e-12 : -1e-12)) * 100) / 100;
+      }
+
+      // 2. Real-time Cost & Margin Recompute Engine (NO hardcoded derived numbers!)
+      function computeLiveEconomics() {
+        var occ = simState.occPct / 100.0;
+        var soldNights = monthlyCapacity * occ;
+        var activeConsumables = simState.consumableMode === "audited" ? 1200.0 : rawConsumablesMonthly;
+        var directVarPerNight = round2((otherVarMonthly + activeConsumables) / soldNights + extraPerNight);
+        var cleaningPerNight = simState.includeCleaning ? round2(cleaningMonthly / soldNights) : 0.0;
+        var costPerNight = round2(directVarPerNight + cleaningPerNight);
+
+        var overnightRooms = [];
+        var hourlyRooms = [];
+        byRoomType.forEach(function (rt) {
+          var avgSettled = rt.avg_settled_per_night;
+          var marginPn = avgSettled !== null && avgSettled !== undefined ? round2(avgSettled - costPerNight) : 0;
+          var item = {
+            room_type: rt.room_type,
+            effective_nights: Number(rt.effective_nights || 0),
+            effective_order_count: Number(rt.effective_order_count || 0),
+            avg_settled: Number(avgSettled || 0),
+            discount_rate_pct: Number(rt.discount_rate_pct || 0),
+            cost_per_night: costPerNight,
+            margin_per_night: marginPn,
+            total_margin: round2(marginPn * Number(rt.effective_nights || 0)),
+            is_hourly: Boolean(rt.is_hourly_room)
+          };
+          if (item.is_hourly) {
+            hourlyRooms.push(item);
+          } else {
+            overnightRooms.push(item);
+          }
+        });
+
+        var totalEffNights = Number(overall.effective_nights || 0);
+        var avgSettledAll = Number(overall.avg_settled_per_night || 0);
+        var overallMarginPerNight = round2(avgSettledAll - costPerNight);
+        var overallTotalMargin = round2(overallMarginPerNight * totalEffNights);
+
+        return {
+          occPct: simState.occPct,
+          soldNights: soldNights,
+          activeConsumables: activeConsumables,
+          directVarPerNight: directVarPerNight,
+          cleaningPerNight: cleaningPerNight,
+          costPerNight: costPerNight,
+          overnightRooms: overnightRooms,
+          hourlyRooms: hourlyRooms,
+          overallMarginPerNight: overallMarginPerNight,
+          overallTotalMargin: overallTotalMargin,
+          metricLabel: simState.includeCleaning ? "房务经营余量" : "直接房务边际贡献"
+        };
+      }
+
+      function updateSimulatorUI() {
+        var econ = computeLiveEconomics();
+
+        // Update Top KPI Card #4 dynamically
+        document.getElementById("kpiMarginTitle").textContent = econ.metricLabel + "总额";
+        var kpiMarginEl = document.getElementById("kpiMargin");
+        kpiMarginEl.textContent = fmtMoney(econ.overallTotalMargin);
+        kpiMarginEl.className = "kpi-value tabular " + (econ.overallMarginPerNight < 0 ? "text-red" : (econ.overallMarginPerNight < lowMarginThr ? "text-amber" : "text-teal"));
+        document.getElementById("kpiMarginSub").textContent =
+          econ.occPct + "% 出租率（月售 " + fmtNum(econ.soldNights, 0) + " 晚）· 单夜分摊 " +
+          fmtMoney(econ.costPerNight) + " · 单夜" + (simState.includeCleaning ? "余量 " : "边际 ") + fmtMoney(econ.overallMarginPerNight);
+
+        // Update Simulator Headers
+        document.getElementById("simPanelTitle").textContent = "分房型单夜" + econ.metricLabel + "模拟器";
+        document.getElementById("simOccReadout").textContent =
+          econ.occPct + "% · 月售 " + fmtNum(econ.soldNights, 0) + " 间夜 · 单夜分摊成本 " + fmtMoney(econ.costPerNight);
+
+        // Update preset button active states
+        document.querySelectorAll("#occPresets .preset-btn").forEach(function (btn) {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-occ")) === simState.occPct);
+        });
+
+        // Update Room Pills
+        var pillsEl = document.getElementById("roomMarginPills");
+        pillsEl.innerHTML = econ.overnightRooms.map(function (r) {
+          var cls = "";
+          var valColor = "color:#0D9488;";
+          var statusTxt = "健康";
+          if (r.margin_per_night < 0) {
+            cls = "warn-red";
+            valColor = "color:#DC2626;";
+            statusTxt = "倒挂预警";
+          } else if (r.margin_per_night < lowMarginThr) {
+            cls = "warn-amber";
+            valColor = "color:#D97706;";
+            statusTxt = "低余量(<" + lowMarginThr.toFixed(0) + "元)";
+          }
+          return '<div class="room-pill ' + cls + '">' +
+            '<div><div class="room-pill-name">' + escHtml(r.room_type) + '</div>' +
+            '<div class="room-pill-meta">' + fmtNum(r.effective_nights, 0) + '晚 · 均实收 ' + fmtMoney(r.avg_settled) + '</div></div>' +
+            '<div class="room-pill-val" style="' + valColor + '">' + fmtMoney(r.margin_per_night) +
+            '<div style="font-size:10.5px;font-weight:600;">' + statusTxt + '</div></div>' +
+            '</div>';
+        }).join("");
+
+        // Hourly Room Footnote (isolated from overnight chart)
+        var hrFoot = document.getElementById("hourlyFootnote");
+        if (econ.hourlyRooms.length > 0) {
+          hrFoot.style.display = "flex";
+          hrFoot.innerHTML = econ.hourlyRooms.map(function (h) {
+            return '<span><strong>钟点房独立注脚：</strong>' + escHtml(h.room_type) +
+              '（' + h.effective_order_count + ' 单 · 单次实收 ' + fmtMoney(h.avg_settled) +
+              '，无自促折损；不混入上方过夜房型均价柱图）</span>' +
+              '<span class="tabular" style="font-weight:600;color:#475569;">按全夜分摊参考余量 ' + fmtMoney(h.margin_per_night) + '</span>';
+          }).join("");
+        } else {
+          hrFoot.style.display = "none";
+        }
+
+        // Update Room Margin Chart if Chart.js is ready
+        if (window.Chart) {
+          renderRoomMarginChart(econ);
+        }
+      }
+
+      // 3. Chart.js Renderers (Strictly Single Y-Axis)
+      function renderTrendChart() {
+        var canvas = document.getElementById("trendChart");
+        if (!window.Chart || !canvas) return;
+        if (trendChartInst) trendChartInst.destroy();
+
+        var labels = weekly.map(function (w) { return fmtPeriodShort(w.period); });
+        var metric = simState.trendMetric;
+        var values, labelText, colorHex, bgHex, chartType, yCallback;
+
+        if (metric === "settled") {
+          values = weekly.map(function (w) { return Number(w.settled_amount || 0); });
+          labelText = "周度结算实收（元）";
+          colorHex = "#2563EB";
+          bgHex = "rgba(37, 99, 235, 0.14)";
+          chartType = "bar";
+          yCallback = function (v) { return "¥" + v; };
+        } else if (metric === "discount") {
+          values = weekly.map(function (w) { return w.is_empty_week ? 0 : Number(w.discount_rate_pct || 0); });
+          labelText = "周度有效自促折损率（%）";
+          colorHex = "#D97706";
+          bgHex = "rgba(217, 119, 6, 0.14)";
+          chartType = "line";
+          yCallback = function (v) { return v + "%"; };
+        } else {
+          values = weekly.map(function (w) { return Number(w.effective_nights || 0); });
+          labelText = "周度有效间夜（晚）";
+          colorHex = "#0D9488";
+          bgHex = "rgba(13, 148, 136, 0.16)";
+          chartType = "bar";
+          yCallback = function (v) { return v + " 晚"; };
+        }
+
+        trendChartInst = new Chart(canvas.getContext("2d"), {
+          type: chartType,
+          data: {
+            labels: labels,
+            datasets: [{
+              label: labelText,
+              data: values,
+              backgroundColor: chartType === "bar" ? colorHex : bgHex,
+              borderColor: colorHex,
+              borderWidth: chartType === "line" ? 2.5 : 0,
+              borderRadius: chartType === "bar" ? 6 : 0,
+              maxBarThickness: 34,
+              tension: 0.3,
+              fill: chartType === "line",
+              pointRadius: chartType === "line" ? 4 : 0,
+              pointHoverRadius: 6,
+              pointBackgroundColor: "#FFFFFF",
+              pointBorderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#0F172A",
+                padding: 11,
+                cornerRadius: 8,
+                titleFont: { size: 12.5, weight: "bold" },
+                bodyFont: { size: 12 },
+                callbacks: {
+                  title: function (items) {
+                    var idx = items[0].dataIndex;
+                    var w = weekly[idx] || {};
+                    return "结算周期：" + (w.period || "") + (w.is_empty_week ? "（空周）" : "");
+                  },
+                  label: function () { return null; },
+                  afterBody: function (items) {
+                    var idx = items[0].dataIndex;
+                    var w = weekly[idx] || {};
+                    if (w.is_empty_week) {
+                      return ["本周期无结算订单（0.00 元）"];
+                    }
+                    var wow = w.wow || {};
+                    var wowSettle = wow.settled_amount_pct !== null && wow.settled_amount_pct !== undefined
+                      ? (wow.settled_amount_pct >= 0 ? "+" : "") + wow.settled_amount_pct + "%"
+                      : "—";
+                    var wowDisc = wow.discount_rate_pp !== null && wow.discount_rate_pp !== undefined
+                      ? (wow.discount_rate_pp >= 0 ? "+" : "") + wow.discount_rate_pp + "pp"
+                      : "—";
+                    return [
+                      "有效订单 / 间夜：" + w.effective_order_count + " 单 / " + w.effective_nights + " 晚",
+                      "结算实收：" + fmtMoney(w.settled_amount) + "（环比 " + wowSettle + "）",
+                      "单夜均实收：" + fmtMoney(w.avg_settled_per_night),
+                      "有效折损率：" + fmtPct(w.discount_rate_pct) + "（环比 " + wowDisc + "）"
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: "#64748B", font: { size: 11.5 } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: "#F1F5F9" },
+                ticks: { color: "#64748B", font: { size: 11.5 }, callback: yCallback }
+              }
+            }
+          }
+        });
+      }
+
+      function renderRoomMarginChart(econ) {
+        var canvas = document.getElementById("roomMarginChart");
+        if (!window.Chart || !canvas) return;
+        if (roomMarginChartInst) roomMarginChartInst.destroy();
+
+        var rooms = econ.overnightRooms;
+        var labels = rooms.map(function (r) { return r.room_type; });
+        var costVals = rooms.map(function (r) { return Number(r.cost_per_night.toFixed(2)); });
+        var marginVals = rooms.map(function (r) { return Number(r.margin_per_night.toFixed(2)); });
+        var marginColors = rooms.map(function (r) {
+          if (r.margin_per_night < 0) return "#DC2626";
+          if (r.margin_per_night < lowMarginThr) return "#D97706";
+          return "#0D9488";
+        });
+
+        roomMarginChartInst = new Chart(canvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "单夜分摊房务成本",
+                data: costVals,
+                backgroundColor: "#CBD5E1",
+                borderRadius: 4,
+                maxBarThickness: 42
+              },
+              {
+                label: "扣除后单夜" + (simState.includeCleaning ? "余量" : "边际贡献"),
+                data: marginVals,
+                backgroundColor: marginColors,
+                borderRadius: 5,
+                maxBarThickness: 42
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { boxWidth: 11, font: { size: 11.5 }, color: "#475569" }
+              },
+              tooltip: {
+                backgroundColor: "#0F172A",
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  afterBody: function (items) {
+                    var r = rooms[items[0].dataIndex];
+                    return [
+                      "单夜均实收：" + fmtMoney(r.avg_settled),
+                      "房型自促折损率：" + fmtPct(r.discount_rate_pct),
+                      "区间累计" + econ.metricLabel + "：" + fmtMoney(r.total_margin)
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+              },
+              y: {
+                stacked: true,
+                grid: { color: "#F1F5F9" },
+                ticks: {
+                  color: "#64748B",
+                  font: { size: 11.5 },
+                  callback: function (v) { return "¥" + v; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderPromoCharts() {
+        if (!window.Chart) return;
+
+        // Left: Horizontal Bar - Promo Categories
+        var catCanvas = document.getElementById("promoCategoryChart");
+        if (catCanvas) {
+          if (promoCatChartInst) promoCatChartInst.destroy();
+          var cats = promo.category_breakdown || [];
+          var palette = ["#2563EB", "#0D9488", "#3B82F6", "#D97706", "#64748B", "#94A3B8"];
+          promoCatChartInst = new Chart(catCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: cats.map(function (c) { return c.category; }),
+              datasets: [{
+                label: "商家承担自促让利（元）",
+                data: cats.map(function (c) { return Number(c.amount_abs || 0); }),
+                backgroundColor: cats.map(function (c, i) {
+                  return c.category === "平台付费推广工具" ? "#D97706" : palette[i % palette.length];
+                }),
+                borderRadius: 6,
+                maxBarThickness: 28
+              }]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#0F172A",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) {
+                      var c = cats[ctx.dataIndex];
+                      return "让利 " + fmtMoney(c.amount_abs) + "（占比 " + fmtPct(c.share_of_total_promo_pct) + " · " + c.order_count + " 单）";
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  beginAtZero: true,
+                  grid: { color: "#F1F5F9" },
+                  ticks: { color: "#64748B", font: { size: 11.5 }, callback: function (v) { return "¥" + v; } }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+                }
+              }
+            }
+          });
+        }
+
+        // Right: Vertical Bar - Stacking Depth Distribution
+        var stackCanvas = document.getElementById("promoStackChart");
+        if (stackCanvas) {
+          if (promoStackChartInst) promoStackChartInst.destroy();
+          var dist = promo.stacking_distribution || [];
+          var allBuckets = ["0", "1", "2", "3", "4+"];
+          var bucketMap = {};
+          dist.forEach(function (d) { bucketMap[d.stack_count_bucket] = d; });
+          var ordered = allBuckets.map(function (b) {
+            return bucketMap[b] || { stack_count_bucket: b, order_count: 0, share_of_effective_orders_pct: 0, avg_discount_rate_pct: 0, total_promo_abs: 0 };
+          });
+
+          promoStackChartInst = new Chart(stackCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: ordered.map(function (d) { return d.stack_count_bucket + " 重叠加"; }),
+              datasets: [{
+                label: "有效订单数（单）",
+                data: ordered.map(function (d) { return d.order_count; }),
+                backgroundColor: ordered.map(function (d) {
+                  if (d.stack_count_bucket === "4+") return "#DC2626";
+                  if (d.stack_count_bucket === "3") return "#D97706";
+                  return "#2563EB";
+                }),
+                borderRadius: 6,
+                maxBarThickness: 40
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#0F172A",
+                  padding: 10,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function (ctx) {
+                      var d = ordered[ctx.dataIndex];
+                      return [
+                        "订单数：" + d.order_count + " 单（占有效单 " + fmtPct(d.share_of_effective_orders_pct) + "）",
+                        "平均有效折损率：" + fmtPct(d.avg_discount_rate_pct),
+                        "该层累计自促让利：" + fmtMoney(d.total_promo_abs)
+                      ];
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+                },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: "#F1F5F9" },
+                  ticks: { color: "#64748B", font: { size: 11.5 }, precision: 0, callback: function (v) { return v + " 单"; } }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // 4. Bind Interactive Event Listeners
+      function bindEvents() {
+        document.querySelectorAll("#trendTabs .seg-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#trendTabs .seg-tab").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            simState.trendMetric = btn.getAttribute("data-metric");
+            renderTrendChart();
+          });
+        });
+
+        var slider = document.getElementById("occSlider");
+        slider.addEventListener("input", function () {
+          simState.occPct = Number(slider.value);
+          updateSimulatorUI();
+        });
+
+        document.querySelectorAll("#occPresets .preset-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            simState.occPct = Number(btn.getAttribute("data-occ"));
+            slider.value = String(simState.occPct);
+            updateSimulatorUI();
+          });
+        });
+
+        var cleanToggle = document.getElementById("cleaningToggle");
+        cleanToggle.addEventListener("change", function () {
+          simState.includeCleaning = cleanToggle.checked;
+          updateSimulatorUI();
+        });
+
+        document.querySelectorAll("#consumableTabs .seg-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#consumableTabs .seg-tab").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            simState.consumableMode = btn.getAttribute("data-mode");
+            updateSimulatorUI();
+          });
+        });
+      }
+
+      // 5. Dual-CDN Chart.js Loader with Graceful Failover
+      function loadChartJsWithFallback(onReady, onFail) {
+        if (window.Chart) {
+          onReady();
+          return;
+        }
+        var cdnUrls = [
+          "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js",
+          "https://unpkg.com/chart.js@4.4.7/dist/chart.umd.min.js"
+        ];
+        var idx = 0;
+        function tryLoad() {
+          if (idx >= cdnUrls.length) {
+            onFail();
+            return;
+          }
+          var s = document.createElement("script");
+          s.src = cdnUrls[idx++];
+          s.async = true;
+          s.onload = function () {
+            if (window.Chart) {
+              onReady();
+            } else {
+              tryLoad();
+            }
+          };
+          s.onerror = function () {
+            tryLoad();
+          };
+          document.head.appendChild(s);
+        }
+        tryLoad();
+      }
+
+      // Boot
+      renderStaticSections();
+      bindEvents();
+      updateSimulatorUI();
+
+      loadChartJsWithFallback(
+        function () {
+          renderTrendChart();
+          updateSimulatorUI();
+          renderPromoCharts();
+        },
+        function () {
+          ["trendFallback", "roomFallback", "promoCatFallback", "promoStackFallback"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.style.display = "block";
+          });
+        }
+      );
+    })();
+  </script>
+</body>
+</html>
